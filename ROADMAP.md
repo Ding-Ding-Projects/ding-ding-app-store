@@ -1,5 +1,10 @@
 # Roadmap
 
+## Repository maintenance
+
+- [x] Preserve and integrate the fetched `origin/main` history at `97bee1a`, verify the primary checkout is clean, and remove only stale redundant `codex/*` refs whose tips are proven ancestors of `origin/main`.
+- [ ] Complete the packaged launch, managed-update, and full runtime evidence tracked by issues #8 and #9; source-level checks and committed receipts do not substitute for packaged runtime proof.
+
 ## In progress — 0.1.0
 
 - [x] Public repository and isolated Electron/React/TypeScript foundation

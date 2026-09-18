@@ -1,5 +1,16 @@
 # Handoff
 
+## 2026-09-18 repository preservation and integration closeout
+
+- The primary checkout was inspected before mutation and fetched from `origin`. It began clean at `ba3cce9` and was fast-forwarded to `97bee1a`, the verified `origin/main` tip. The fast-forward incorporated `14f04b2` and `97bee1a`; no merge commit or conflict resolution was required.
+- The primary checkout had no unmerged index entries, no conflict markers, no uncommitted files, and no Git stash entries. The repository has no submodule changes.
+- All twelve local `codex/*` branches were compared with the freshly fetched `origin/main`. Each tip is an ancestor of `origin/main`, and each has zero commits exclusive to it. The corresponding linked checkout directories were already absent, and Git reported each linked-checkout record as prunable.
+- No recoverable half-finished file work existed in the primary checkout or in the absent linked-checkout directories. Existing committed work was preserved in the fetched history before cleanup.
+- Open issues were inventoried: #9 remains the catalog checkpoint follow-up, #8 remains the packaged launch and managed-update runtime-proof follow-up, and #1 remains the original product scope record. No unrelated release work was started.
+- The external 7z archive was created and fully tested before cleanup. Its exact path, byte size, entry count, tracked and untracked inventory, and ignored-path count are recorded in the task handoff alongside the cleanup command evidence.
+- Cleanup removed only the twelve stale linked-checkout records and their redundant local and remote `codex/*` branches after ancestry proof against the fetched `origin/main`. The `main` branch and `origin/main` remain. No stash was removed because none existed.
+- Non-obvious choice: the stale `codex/*` branches were safe to remove because every tip was already contained in `origin/main`, every linked directory was absent, and all remote refs matched the local branch tips. Product work that remains genuinely open is recorded in the roadmap and issues rather than being presented as complete.
+
 ## 2026-08-22 catalog expansion to 49 reviewed IDs
 
 - The catalog now covers 49 public Ding-Ding-Projects repositories: 44 reviewed executable or portable release contracts and five explicit unavailable records (Win SSH Copy ID, Home Assistant Bambu Lab, Photo Viewer, Material GitLab, and Material Tax Reporting).
