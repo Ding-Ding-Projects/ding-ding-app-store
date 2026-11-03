@@ -100,7 +100,7 @@ function RuleCard({ rule, sourceStatus, settings, availableKeys, onChange, onRem
     else if (key === 'language') values[key] = value as ScheduledSettingRule['values']['language'];
     else if (key === 'theme') values[key] = value as ScheduledSettingRule['values']['theme'];
     else if (key === 'density') values[key] = value as ScheduledSettingRule['values']['density'];
-    else if (key === 'accent') values[key] = /^#[0-9a-f]{6}(?:[0-9a-f]{2})?$/i.test(value) ? value : '#6750A4';
+    else if (key === 'accent') values[key] = /^#[0-9a-f]{6}(?:[0-9a-f]{2})?$/i.test(value) ? value : '#1E6B4C';
     else values[key] = value.trim().slice(0, 64) || 'Ding Ding App Store';
     onChange({ ...rule, values });
   };

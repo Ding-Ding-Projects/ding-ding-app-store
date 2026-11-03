@@ -51,7 +51,7 @@ import { SITE_CHANGELOG_ENTRIES, changelogCommitUrl, changelogMarkdown } from '.
     funnyYue: +(localStorage.getItem(storage + 'funnyYue') || 3),
     theme: localStorage.getItem(storage + 'theme') || 'system',
     density: localStorage.getItem(storage + 'density') || 'comfortable',
-    accent: localStorage.getItem(storage + 'accent') || '#4f378b',
+    accent: ((stored) => (!stored || stored.toLowerCase() === '#4f378b' ? '#1e6b4c' : stored))(localStorage.getItem(storage + 'accent')),
     settingsTab: localStorage.getItem(storage + 'settingsTab') || 'general',
     siteRestricted: localStorage.getItem(storage + 'siteRestricted') === 'true',
     displayName: loadDisplayName(),
@@ -246,7 +246,7 @@ import { SITE_CHANGELOG_ENTRIES, changelogCommitUrl, changelogMarkdown } from '.
       field('valueField').value = Object.keys(rule.values)[0] ?? 'mode'; field('valueValue').value = String(rule.values[field('valueField').value] ?? '');
       card.querySelectorAll('[data-schedule-field]').forEach((control) => control.addEventListener('change', () => {
         const name = control.dataset.scheduleField;
-        if (name === 'valueField') { const next = field('valueField').value; rule.values = { [next]: rule.values[next] ?? (next.startsWith('funny') ? 1 : next === 'accent' ? '#4f378b' : next === 'displayName' ? displayName() : next === 'mode' ? 'en' : next === 'theme' ? 'system' : 'comfortable') }; renderSchedule(`schedule-rule-${index}-valueField`); return; }
+        if (name === 'valueField') { const next = field('valueField').value; rule.values = { [next]: rule.values[next] ?? (next.startsWith('funny') ? 1 : next === 'accent' ? '#1e6b4c' : next === 'displayName' ? displayName() : next === 'mode' ? 'en' : next === 'theme' ? 'system' : 'comfortable') }; renderSchedule(`schedule-rule-${index}-valueField`); return; }
         if (name === 'weekdays') rule.weekdays = control.value.split(',').filter(Boolean).map(Number);
         else if (name === 'priority') rule.priority = Number(control.value);
         else if (name === 'enabled') rule.enabled = control.checked;

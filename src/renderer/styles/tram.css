@@ -1,0 +1,95 @@
+/* Tram green skin (2026-11 redesign).
+   Flat Material 3 tonal surfaces in Hong Kong tram green and cream. Loaded last
+   in the features layer so it replaces the earlier gradient-heavy skin while the
+   responsive layer and per-element appearance overrides (--elx-*) still win. */
+@layer features {
+  .app-shell { background: var(--surface); }
+
+  .titlebar {
+    background: var(--surface);
+    border-bottom: 1px solid color-mix(in srgb, var(--outline-variant) 70%, transparent);
+    box-shadow: none;
+  }
+  .brand-mark { background: var(--primary); box-shadow: none; }
+  .dev-badge { color: var(--on-tertiary-container); background: var(--tertiary-container); border: 0; }
+  .titlebar .palette-trigger {
+    width: min(420px, 34vw);
+    height: 40px;
+    color: color-mix(in srgb, var(--on-surface) 72%, var(--outline));
+    background: var(--surface-container);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    box-shadow: none;
+  }
+  .titlebar .palette-trigger:hover, .titlebar .palette-trigger:focus-visible { color: var(--on-surface); background: var(--surface-high); border-color: transparent; }
+  .palette-trigger kbd { background: transparent; border: 0; color: inherit; }
+
+  .navigation {
+    background: var(--surface-container);
+    border-right: 0;
+    box-shadow: none;
+  }
+  .nav-title::after { content: none; }
+  .tab-search { background: var(--surface); border-radius: 999px; box-shadow: none; }
+  .tab-discovery-panel, .tab-management-panel { background: var(--surface); box-shadow: none; }
+  .tab-region.pinned { border-bottom-color: var(--outline-variant); }
+  .nav-tab { border-radius: 999px; color: color-mix(in srgb, var(--on-surface) 86%, var(--outline)); }
+  .nav-tab.selected {
+    color: var(--on-primary-container);
+    background: var(--primary-container);
+    box-shadow: none;
+    font-weight: 650;
+  }
+  .nav-tab.selected::after { content: none; }
+  .tab-group-header:hover { background: var(--surface-high); }
+  .palette-hint { border: 0; background: var(--surface); box-shadow: none; }
+  .palette-hint:hover { background: var(--surface-high); }
+
+  .content { background: var(--surface); }
+  .page-heading {
+    border: 0;
+    border-radius: 0;
+    padding: 4px 0 8px;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .page-heading::after { content: none; }
+  .page-heading-icon { color: var(--on-primary-container); background: var(--primary-container); box-shadow: none; }
+  .page-heading .eyebrow { color: var(--primary); }
+  .page-heading h1 { font-size: clamp(28px, 3vw, 38px); letter-spacing: -.6px; }
+  .page-heading p { color: color-mix(in srgb, var(--on-surface) 76%, var(--outline)); }
+
+  .search-wrap { background: var(--surface-container); border-radius: 999px; box-shadow: none; }
+
+  .app-card {
+    border: 0;
+    border-radius: 20px;
+    background: var(--surface-low);
+    box-shadow: var(--elevation-1);
+  }
+  :root[data-theme="dark"] .app-card { background: var(--surface-container); box-shadow: none; }
+  .app-card:hover { transform: none; border-color: transparent; box-shadow: var(--elevation-2); }
+  .app-card:has(.app-selection input:checked) { box-shadow: 0 0 0 2px var(--primary), var(--elevation-1); }
+  .app-avatar {
+    border-radius: 18px;
+    color: #ffffff;
+    background: var(--elx-app-avatar-background, var(--seed, #1e6b4c));
+    box-shadow: var(--elx-app-avatar-elevation, none);
+  }
+  .app-avatar[data-app-tone="teal"] { background: var(--elx-app-avatar-background, #17636b); }
+  .app-avatar[data-app-tone="coral"] { background: var(--elx-app-avatar-background, #9a3f4f); }
+  .app-avatar[data-app-tone="amber"] { background: var(--elx-app-avatar-background, #8a5f0f); }
+  .app-avatar[data-app-tone="blue"] { background: var(--elx-app-avatar-background, #2f5e8a); }
+  .app-avatar-spark { display: none; }
+
+  .filled-button { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+  .filled-button:hover { transform: none; box-shadow: var(--elevation-1); }
+  .tonal-button { color: var(--on-primary-container); background: var(--primary-container); box-shadow: none; }
+  .tonal-button:hover { box-shadow: none; }
+  .dim-sum-surprise { border-color: var(--tertiary-container); }
+  .notice, .update-banner { border-radius: 16px; }
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme="system"] .app-card { background: var(--surface-container); box-shadow: none; }
+  }
+}

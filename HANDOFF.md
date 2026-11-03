@@ -1,5 +1,12 @@
 # Handoff
 
+## 2026-11-03 tram green redesign and build repair
+
+- The CI and Release workflows had failed on `main` since 2026-09-18 with TS2345 in `src/main/install-adapters.ts`: a merge had restored the retired `bambu-studio-nsis` adapter line while the adapter ID list, catalog and tests use `bambu-studio-squirrel`. The Squirrel line reviewed in `761fdeb` is restored. `npm run build` passes locally.
+- Visual redesign: tram green tokens, a final `tram.css` skin, the new default accent `#1E6B4C` with migration of the retired `#6750A4` default, a tram green app mark and icon, and the matching documentation site. Design canvas, notes and review frames: `design/tram-green-redesign-2026-11/`.
+- Local checks: renderer and main typechecks pass. `vitest run tests` reports 576 passed and 11 failed; every failing test also fails on the pre-redesign tree (adapter proof contracts, GitHub CLI pin, symlink traversal in this sandbox, design-parity import, external-editor archive seam). The new `tests/retired-default-accent.test.ts` passes. `npm run docs:check` still stops on the pre-existing `jdownloader-material` proof-status mismatch, so the settings article's default accent was updated in each generated copy directly.
+- Not claimed: packaged-artifact screenshots of the redesign. Review frames come from a static stylesheet harness.
+
 ## 2026-09-18 repository preservation and integration closeout
 
 - The primary checkout was inspected before mutation and fetched from `origin`. It began clean at `ba3cce9` and was fast-forwarded to `97bee1a`, the verified `origin/main` tip. The fast-forward incorporated `14f04b2` and `97bee1a`; no merge commit or conflict resolution was required.

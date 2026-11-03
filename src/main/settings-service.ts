@@ -2,7 +2,7 @@ import path from 'node:path';
 import { readFile } from 'node:fs/promises';
 import { app } from 'electron';
 import { z } from 'zod';
-import { DEFAULT_USER_SETTINGS } from '../shared/contracts.js';
+import { DEFAULT_USER_SETTINGS, migrateRetiredDefaultAccent } from '../shared/contracts.js';
 import type { SettingsProvenance, UserSettings } from '../shared/contracts.js';
 import { writeJsonAtomic } from './json-store.js';
 import type { HistoryService } from './history-service.js';
@@ -38,7 +38,7 @@ export class SettingsService {
       const parsed = settingsSchema.safeParse(stored);
       if (parsed.success) {
         this.lastProvenance = { source: 'persisted', fallback: { ...DEFAULT_USER_SETTINGS } };
-        return { settings: parsed.data, provenance: this.lastProvenance };
+        return { settings: { ...parsed.data, accent: migrateRetiredDefaultAccent(parsed.data.accent) }, provenance: this.lastProvenance };
       }
     } catch {
       // Missing, malformed, or unreadable settings use the explicit compiled fallback below.

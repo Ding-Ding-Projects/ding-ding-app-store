@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Install in progress, light</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#1E6B4C}a:hover{color:#14513A}
+button{font:inherit}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; display: grid; grid-template-rows: 56px 1fr; grid-template-columns: 264px minmax(0, 1fr); background: #FBF9F2; color: #1B1D1A; font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif; overflow: hidden; position: relative;">
+
+  <header style="grid-column: 1 / 3; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 20px; border-bottom: 1px solid #DDE0D6;">
+    <div style="display: flex; align-items: center; gap: 10px; min-width: 228px;">
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="#1E6B4C"></rect><rect x="7" y="8" width="14" height="10" rx="2.5" fill="none" stroke="#F3E3BF" stroke-width="2"></rect><path d="M9 21h10M14 4v4" stroke="#F3E3BF" stroke-width="2" stroke-linecap="round"></path></svg>
+      <span style="font-size: 14px; font-weight: 650;">Ding Ding App Store</span>
+    </div>
+    <div style="width: 420px; height: 38px; margin: 0 auto; border-radius: 19px; background: #F0EDE3;"></div>
+    <div style="width: 176px;"></div>
+  </header>
+
+  <nav aria-label="Tabs" style="display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; background: #F2EFE6;">
+    <div style="height: 44px; border-radius: 22px; display: flex; align-items: center; padding: 0 16px; gap: 12px; color: #3B433D; font-size: 14px;"><span style="width: 18px; height: 18px; border-radius: 5px; background: #DCD8CC;"></span>Apps</div>
+    <div style="height: 44px; border-radius: 22px; display: flex; align-items: center; padding: 0 16px; gap: 12px; background: #CFE8D9; color: #06311F; font-size: 14px; font-weight: 650;"><span style="width: 18px; height: 18px; border-radius: 5px; background: #1E6B4C;"></span>Bambu Studio</div>
+    <div style="height: 44px; border-radius: 22px; display: flex; align-items: center; padding: 0 16px; gap: 12px; color: #3B433D; font-size: 14px;"><span style="width: 18px; height: 18px; border-radius: 5px; background: #DCD8CC;"></span>Installed</div>
+  </nav>
+
+  <main style="min-width: 0; padding: 32px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-content: start;">
+    <section style="display: flex; flex-direction: column; gap: 22px;">
+      <div style="display: flex; gap: 20px; align-items: center;">
+        <div aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 88px; height: 88px; border-radius: 26px; background: #1E6B4C; color: #F3E3BF; font-size: 32px; font-weight: 700;">BS</div>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <h1 style="margin: 0; font-size: 32px; line-height: 1.15; font-weight: 700; letter-spacing: -.5px;">Bambu Studio</h1>
+          <span style="font-size: 14px; color: #4A524C;">Ding Ding Projects · Squirrel installer · unsigned</span>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 24px; background: #CFE8D9; color: #06311F;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <strong style="font-size: 16px;">Installing 2.1.0</strong>
+          <span style="margin-left: auto; font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums;">68%</span>
+        </div>
+        <div style="height: 8px; border-radius: 4px; background: #A9D3BB; overflow: hidden;"><div style="width: 68%; height: 8px; border-radius: 4px; background: #1E6B4C;"></div></div>
+        <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; font-size: 12px;">
+          <li style="display: flex; align-items: center; gap: 6px;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"></path></svg>Downloaded</li>
+          <li style="display: flex; align-items: center; gap: 6px;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"></path></svg>SHA-256 matched</li>
+          <li style="display: flex; align-items: center; gap: 6px; font-weight: 700;"><span style="width: 8px; height: 8px; margin: 3px; border-radius: 4px; background: #1E6B4C;"></span>Installing</li>
+          <li style="display: flex; align-items: center; gap: 6px; color: #3D6E55;"><span style="width: 8px; height: 8px; margin: 3px; border-radius: 4px; border: 1.5px solid currentColor; box-sizing: border-box;"></span>Verify launch</li>
+        </ol>
+        <div style="display: flex; justify-content: flex-end;">
+          <button style="height: 36px; padding: 0 16px; border: 1px solid #3D6E55; border-radius: 18px; background: transparent; color: #06311F; font-size: 13px; font-weight: 650;">Cancel</button>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 650;">About</h2>
+        <div style="width: 92%; height: 8px; border-radius: 4px; background: #E6E2D6;"></div>
+        <div style="width: 78%; height: 8px; border-radius: 4px; background: #E6E2D6;"></div>
+        <div style="width: 84%; height: 8px; border-radius: 4px; background: #E6E2D6;"></div>
+      </div>
+    </section>
+
+    <aside style="display: flex; flex-direction: column; gap: 2px; padding: 8px; border-radius: 24px; background: #F2EFE6; align-self: start;">
+      <div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; font-size: 13px;"><span style="color: #4A524C;">Release</span><strong>2.1.0</strong></div>
+      <div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; font-size: 13px;"><span style="color: #4A524C;">Asset</span><span style="font-family: Consolas, monospace;">Setup.exe</span></div>
+      <div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; font-size: 13px;"><span style="color: #4A524C;">Checksum</span><span style="color: #1E6B4C; font-weight: 650;">Verified</span></div>
+      <div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; font-size: 13px;"><span style="color: #4A524C;">Signature</span><span style="color: #9A6B12; font-weight: 650;">Unsigned by design</span></div>
+    </aside>
+  </main>
+
+  <div role="status" style="position: absolute; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 12px; width: 340px; box-sizing: border-box; padding: 14px 16px; border-radius: 16px; background: #2B312D; color: #EEF1EA; box-shadow: 0 8px 24px rgb(27 29 26 / 18%); font-size: 13px;">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8DD6AE" stroke-width="2.4"><path d="m5 12 5 5 9-10"></path></svg>
+    <span style="flex: 1;">Checksum matched the release record</span>
+    <button style="border: 0; background: transparent; color: #8DD6AE; font-size: 13px; font-weight: 650;">Details</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

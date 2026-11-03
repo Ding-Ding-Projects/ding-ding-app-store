@@ -173,7 +173,7 @@ function TokenHeading({ token }: { token: TokenId }) {
 }
 
 function ColorField({ token, value, settings, onChange }: { token: TokenId; value: ColorValue | undefined; settings: UserSettings; onChange(next: ColorValue | undefined): void }) {
-  const hex = value?.kind === 'hex' ? value.hex : '#6750a4';
+  const hex = value?.kind === 'hex' ? value.hex : '#1e6b4c';
   return (
     <div className="appearance-token-row">
       <TokenHeading token={token} />

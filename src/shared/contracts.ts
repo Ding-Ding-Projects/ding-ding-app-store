@@ -717,7 +717,7 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   cantoneseFunnyLevel: 4,
   theme: 'system',
   density: 'comfortable',
-  accent: '#6750A4',
+  accent: '#1E6B4C',
   displayName: 'Ding Ding App Store',
   showEmojisInDialogs: true,
   automaticRepairConsent: false,
@@ -725,6 +725,18 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   narratorLanguage: 'both',
   narratorReducedSound: false,
 };
+
+/**
+ * Accent values that were once the compiled default. A persisted accent equal to one of
+ * these was never a deliberate choice, so it follows the current default instead.
+ */
+export const RETIRED_DEFAULT_ACCENTS: readonly string[] = ['#6750A4'];
+
+export function migrateRetiredDefaultAccent(accent: string): string {
+  return RETIRED_DEFAULT_ACCENTS.some((retired) => retired.toLowerCase() === accent.toLowerCase())
+    ? DEFAULT_USER_SETTINGS.accent
+    : accent;
+}
 
 export type SettingsValueSource = 'persisted' | 'fallback';
 export interface SettingsProvenance {

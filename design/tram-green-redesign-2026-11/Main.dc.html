@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Catalog, light</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#1E6B4C}a:hover{color:#14513A}
+button{font:inherit}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; display: grid; grid-template-rows: 56px 1fr; grid-template-columns: 264px minmax(0, 1fr); background: #FBF9F2; color: #1B1D1A; font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif; overflow: hidden;">
+
+  <header style="grid-column: 1 / 3; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 20px; background: #FBF9F2; border-bottom: 1px solid #DDE0D6;">
+    <div style="display: flex; align-items: center; gap: 10px; min-width: 228px;">
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="#1E6B4C"></rect><rect x="7" y="8" width="14" height="10" rx="2.5" fill="none" stroke="#F3E3BF" stroke-width="2"></rect><path d="M9 21h10M14 4v4" stroke="#F3E3BF" stroke-width="2" stroke-linecap="round"></path></svg>
+      <span style="font-size: 14px; font-weight: 650;">Ding Ding App Store</span>
+    </div>
+    <button style="display: flex; align-items: center; gap: 10px; width: 420px; height: 38px; margin: 0 auto; padding: 0 12px; color: #4A524C; background: #F0EDE3; border: 0; border-radius: 19px; text-align: left; cursor: pointer;" aria-label="Open command palette">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <span style="flex: 1; font-size: 13px;">Search apps, settings and commands</span>
+      <span style="font-size: 11px; font-weight: 600; color: #4A524C;">Ctrl+Shift+F</span>
+    </button>
+    <div style="display: flex; gap: 2px;">
+      <button aria-label="Notifications" style="width: 40px; height: 40px; border: 0; border-radius: 20px; background: transparent; color: #4A524C;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg></button>
+      <button aria-label="Minimize" style="width: 44px; height: 40px; border: 0; background: transparent; color: #4A524C;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path></svg></button>
+      <button aria-label="Maximize" style="width: 44px; height: 40px; border: 0; background: transparent; color: #4A524C;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="1"></rect></svg></button>
+      <button aria-label="Close" style="width: 44px; height: 40px; border: 0; background: transparent; color: #4A524C;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+    </div>
+  </header>
+
+  <nav aria-label="Tabs" style="display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; background: #F2EFE6;">
+    <div style="padding: 4px 12px 10px; font-size: 11px; font-weight: 650; letter-spacing: .06em; color: #4A524C;">PINNED</div>
+    <a href="#" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 16px; border-radius: 22px; background: #CFE8D9; color: #06311F; text-decoration: none; font-size: 14px; font-weight: 650;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"></rect><rect x="13" y="3" width="8" height="8" rx="2"></rect><rect x="3" y="13" width="8" height="8" rx="2"></rect><rect x="13" y="13" width="8" height="8" rx="2"></rect></svg>Apps</a>
+    <a href="#" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 16px; border-radius: 22px; color: #3B433D; text-decoration: none; font-size: 14px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Installed<span style="margin-left: auto; padding: 2px 8px; border-radius: 10px; background: #E6E2D6; font-size: 12px; font-weight: 650;">6</span></a>
+    <a href="#" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 16px; border-radius: 22px; color: #3B433D; text-decoration: none; font-size: 14px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"></path><path d="M18 3v4h-4M6 21v-4h4"></path></svg>Updates</a>
+    <div style="padding: 18px 12px 10px; font-size: 11px; font-weight: 650; letter-spacing: .06em; color: #4A524C;">TABS</div>
+    <a href="#" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 16px; border-radius: 22px; color: #3B433D; text-decoration: none; font-size: 14px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11l3 3v13H5z"></path><path d="M9 11h6M9 15h6"></path></svg>Documentation</a>
+    <a href="#" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 16px; border-radius: 22px; color: #3B433D; text-decoration: none; font-size: 14px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg>Activity</a>
+    <a href="#" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 16px; border-radius: 22px; color: #3B433D; text-decoration: none; font-size: 14px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg>Settings</a>
+    <div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 16px; background: #FBF9F2; font-size: 12px; color: #3B433D;"><span style="width: 8px; height: 8px; border-radius: 4px; background: #1E6B4C;"></span>Catalog up to date</div>
+  </nav>
+
+  <main style="min-width: 0; padding: 32px 40px; display: flex; flex-direction: column; gap: 20px; overflow: hidden;">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <h1 style="margin: 0; font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -.6px;">Apps</h1>
+        <p style="margin: 0; font-size: 14px; color: #4A524C;">49 reviewed apps from Ding Ding Projects. Every installer is checked before it runs.</p>
+      </div>
+      <button style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border: 0; border-radius: 20px; background: #E6E2D6; color: #1B1D1A; font-size: 14px; font-weight: 600;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"></path><path d="M18 3v4h-4M6 21v-4h4"></path></svg>Refresh catalog</button>
+    </div>
+
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <label style="flex: 1; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; background: #F0EDE3; border-radius: 24px; color: #4A524C;">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <span style="position: absolute; left: -9999px;">Search apps</span>
+        <input value="material" style="flex: 1; border: 0; background: transparent; font: inherit; font-size: 15px; color: #1B1D1A; outline: 0;">
+      </label>
+      <button aria-label="Open regex builder" style="width: 48px; height: 48px; border: 0; border-radius: 24px; background: #F0EDE3; color: #1E6B4C; font-family: Consolas, monospace; font-size: 15px; font-weight: 700;">.*</button>
+    </div>
+
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <button style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px 0 10px; border: 0; border-radius: 8px; background: #CFE8D9; color: #06311F; font-size: 13px; font-weight: 600;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"></path></svg>Installable</button>
+      <button style="height: 32px; padding: 0 14px; border: 1px solid #C9CFC6; border-radius: 8px; background: transparent; color: #3B433D; font-size: 13px;">Not installed</button>
+      <button style="height: 32px; padding: 0 14px; border: 1px solid #C9CFC6; border-radius: 8px; background: transparent; color: #3B433D; font-size: 13px;">Updates available</button>
+      <button style="height: 32px; padding: 0 14px; border: 1px solid #C9CFC6; border-radius: 8px; background: transparent; color: #3B433D; font-size: 13px;">Source routes</button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;">
+      <article style="display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 1px 2px rgb(27 29 26 / 8%);">
+        <div style="display: flex; gap: 14px; align-items: center;">
+          <div aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #1E6B4C; color: #F3E3BF; font-size: 20px; font-weight: 700;">MD</div>
+          <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0;">
+            <strong style="font-size: 15px;">Material Download Manager</strong>
+            <span style="font-size: 12px; color: #4A524C;">v2.4.1 · Squirrel installer</span>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #3B433D;">Queue, pause and verify large downloads with a Material 3 surface.</p>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 12px; font-weight: 600; color: #1E6B4C;">Reviewed installer</span>
+          <button style="margin-left: auto; display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px; border: 0; border-radius: 18px; background: #1E6B4C; color: #FFFFFF; font-size: 13px; font-weight: 650;"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Install</button>
+        </div>
+      </article>
+      <article style="display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 1px 2px rgb(27 29 26 / 8%);">
+        <div style="display: flex; gap: 14px; align-items: center;">
+          <div aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #9A6B12; color: #FFF6E2; font-size: 20px; font-weight: 700;">ME</div>
+          <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0;">
+            <strong style="font-size: 15px;">Material Email</strong>
+            <span style="font-size: 12px; color: #4A524C;">v1.9.0 · NSIS installer</span>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #3B433D;">A calm mail client with offline search and bilingual labels.</p>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 12px; font-weight: 600; color: #1E6B4C;">Installed</span>
+          <button style="margin-left: auto; height: 36px; padding: 0 16px; border: 0; border-radius: 18px; background: #CFE8D9; color: #06311F; font-size: 13px; font-weight: 650;">Open</button>
+        </div>
+      </article>
+      <article style="display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 1px 2px rgb(27 29 26 / 8%);">
+        <div style="display: flex; gap: 14px; align-items: center;">
+          <div aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #2F5E8A; color: #E4EEF8; font-size: 20px; font-weight: 700;">MB</div>
+          <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0;">
+            <strong style="font-size: 15px;">Material BlueMap</strong>
+            <span style="font-size: 12px; color: #4A524C;">v5.3.0 · Squirrel installer</span>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #3B433D;">Browse rendered worlds in a fast 3D web viewer.</p>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 12px; font-weight: 600; color: #9A6B12;">Update 5.4.0 ready</span>
+          <button style="margin-left: auto; height: 36px; padding: 0 16px; border: 0; border-radius: 18px; background: #1E6B4C; color: #FFFFFF; font-size: 13px; font-weight: 650;">Update</button>
+        </div>
+      </article>
+      <article style="display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 1px 2px rgb(27 29 26 / 8%);">
+        <div style="display: flex; gap: 14px; align-items: center;">
+          <div aria-hidden="true" style="flex: none; width: 52px; height: 52px; border-radius: 16px; background: #E6E2D6;"></div>
+          <div style="display: flex; flex-direction: column; gap: 7px; min-width: 0; flex: 1;">
+            <div style="width: 70%; height: 9px; border-radius: 5px; background: #E6E2D6;"></div>
+            <div style="width: 45%; height: 7px; border-radius: 4px; background: #EEEBE1;"></div>
+          </div>
+        </div>
+        <div style="width: 88%; height: 7px; border-radius: 4px; background: #EEEBE1;"></div>
+      </article>
+      <article style="display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 1px 2px rgb(27 29 26 / 8%);">
+        <div style="display: flex; gap: 14px; align-items: center;">
+          <div aria-hidden="true" style="flex: none; width: 52px; height: 52px; border-radius: 16px; background: #E6E2D6;"></div>
+          <div style="display: flex; flex-direction: column; gap: 7px; min-width: 0; flex: 1;">
+            <div style="width: 52%; height: 9px; border-radius: 5px; background: #E6E2D6;"></div>
+            <div style="width: 60%; height: 7px; border-radius: 4px; background: #EEEBE1;"></div>
+          </div>
+        </div>
+        <div style="width: 72%; height: 7px; border-radius: 4px; background: #EEEBE1;"></div>
+      </article>
+      <article style="display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 1px 2px rgb(27 29 26 / 8%);">
+        <div style="display: flex; gap: 14px; align-items: center;">
+          <div aria-hidden="true" style="flex: none; width: 52px; height: 52px; border-radius: 16px; background: #E6E2D6;"></div>
+          <div style="display: flex; flex-direction: column; gap: 7px; min-width: 0; flex: 1;">
+            <div style="width: 64%; height: 9px; border-radius: 5px; background: #E6E2D6;"></div>
+            <div style="width: 40%; height: 7px; border-radius: 4px; background: #EEEBE1;"></div>
+          </div>
+        </div>
+        <div style="width: 80%; height: 7px; border-radius: 4px; background: #EEEBE1;"></div>
+      </article>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

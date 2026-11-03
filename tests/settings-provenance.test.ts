@@ -17,7 +17,7 @@ describe('settings explanation and provenance completeness', () => {
       expect(field.explanation.yue.length, field.key).toBeGreaterThan(6);
       expect(field.defaultValue, field.key).toBeTruthy();
     }
-    expect(DEFAULT_USER_SETTINGS.accent).toBe('#6750A4');
+    expect(DEFAULT_USER_SETTINGS.accent).toBe('#1E6B4C');
   });
 
   it('keeps the hand-written schedule list and metadata complete', () => {

@@ -409,7 +409,7 @@ const scheduleControl = (field: (typeof SCHEDULE_FIELDS)[number], schedule: Sche
 const appearanceControl = (token: TokenId, override: ElementOverride | undefined): EntryControl | undefined => {
   if (token === 'background' || token === 'foreground') {
     const color = override?.[token];
-    return { kind: 'color', value: color?.kind === 'hex' ? color.hex : '#6750a4' };
+    return { kind: 'color', value: color?.kind === 'hex' ? color.hex : '#1e6b4c' };
   }
   if (token === 'paddingScale') return { kind: 'range', value: Number(override?.paddingScale ?? 100), min: 50, max: 200, step: 5 };
   if (token === 'fontScale') return { kind: 'range', value: Number(override?.fontScale ?? 100), min: 75, max: 150, step: 5 };
@@ -431,7 +431,7 @@ const appearanceControl = (token: TokenId, override: ElementOverride | undefined
   if (token === 'fontVariationAxes') return { kind: 'text', value: Object.entries(override?.fontVariationAxes ?? {}).map(([axis, value]) => `${axis}=${value}`).join(', '), maxLength: 96 };
   if (token === 'underlineColor') {
     const color = override?.underlineColor;
-    return { kind: 'color', value: color?.kind === 'hex' ? color.hex : '#6750a4' };
+    return { kind: 'color', value: color?.kind === 'hex' ? color.hex : '#1e6b4c' };
   }
   if (token === 'underlineStyle') return { kind: 'select', value: override?.underlineStyle ?? 'solid', options: ['solid', 'double', 'dotted', 'dashed', 'wavy'].map((item) => ({ value: item, en: item, yue: item })) };
   if (token === 'underlineThickness') return { kind: 'range', value: Number(override?.underlineThickness ?? 0), min: 0, max: 10, step: 1 };
