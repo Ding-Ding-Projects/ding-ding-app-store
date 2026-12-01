@@ -18,6 +18,8 @@ The main process exposes a strict `{ appId, decision: "cancel-install" }` cancel
 
 All privileged values live in `src/main/install-adapters.ts`. Each of the 49 IDs has one unique adapter ID; supported records include an anchored asset pattern, fixed family/arguments, exact detection identity, and source evidence. Unsupported records contain a structured blocker code and explanation. `data/catalog.v1.json` names the adapter but cannot override its executable, arguments, checksum, or paths.
 
+The same adapters are published as `data/install-adapters.v1.json` so other tools, such as a lab's Configuration Manager catalog, can install catalog apps silently and detect them without copying these rules. The file is generated from the compiled adapters by `npm run adapters:export`; `npm run check` runs `adapters:check`, which fails when the file no longer matches the source. It carries each adapter's asset and checksum patterns (as regular expression source and flags), install and uninstall arguments, registry display names and launch executables, or the blocker for an unsupported app. It is data only: a consumer must still verify every download against its GitHub SHA-256 digest.
+
 Portable ZIP extraction uses the bundled `yauzl` library, so a fresh Windows profile does not need PowerShell, 7-Zip, or another archive program. Runtime dependencies belong to the selected upstream release package; no build toolchain is installed by this release-asset path.
 
 ## Failure modes

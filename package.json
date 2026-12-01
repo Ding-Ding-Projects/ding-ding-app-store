@@ -17,7 +17,7 @@
     "build:renderer": "vite build",
     "build:main": "tsc -p tsconfig.main.json",
     "build:preload": "esbuild src/preload/index.ts --bundle --platform=node --format=cjs --external:electron --outfile=dist/preload/index.cjs",
-    "check": "npm run docs:check && tsc -p tsconfig.renderer.json --noEmit && tsc -p tsconfig.main.json --noEmit && vitest run tests && npm run typecheck --workspaces --if-present && npm run test --workspaces --if-present",
+    "check": "npm run docs:check && npm run build:main && npm run adapters:check && tsc -p tsconfig.renderer.json --noEmit && tsc -p tsconfig.main.json --noEmit && vitest run tests && npm run typecheck --workspaces --if-present && npm run test --workspaces --if-present",
     "count:lines": "node scripts/count-lines.mjs",
     "release:changelog": "node scripts/generate-release-changelog.mjs",
     "dev": "npm run build && electron .",
@@ -31,7 +31,9 @@
     "proof:source-lifecycle": "node scripts/source-lifecycle-proof.mjs",
     "design:reference": "electron tools/design-reference/main.mjs --mode=reference --scene=catalog",
     "design:compare": "electron tools/design-reference/main.mjs --mode=compare --scene=catalog",
-    "design:plan": "node scripts/design-parity-plan.mjs"
+    "design:plan": "node scripts/design-parity-plan.mjs",
+    "adapters:export": "npm run build:main && node scripts/export-install-adapters.mjs",
+    "adapters:check": "node scripts/export-install-adapters.mjs --check"
   },
   "dependencies": {
     "electron-squirrel-startup": "^1.0.1",

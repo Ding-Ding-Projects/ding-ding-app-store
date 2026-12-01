@@ -1,0 +1,1200 @@
+{
+  "schemaVersion": 1,
+  "source": "src/main/install-adapters.ts",
+  "adapters": [
+    {
+      "appId": "aws-command-cockpit",
+      "id": "aws-command-cockpit-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^AWSCommandCockpit-Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "AWS Command Cockpit"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "bambu-studio",
+      "id": "bambu-studio-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^Setup\\.exe$",
+        "flags": ""
+      },
+      "checksumAssetPattern": {
+        "source": "^Setup\\.exe\\.sha256$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Bambu Studio MD3",
+        "Bambu Studio"
+      ],
+      "launchExecutableNames": [
+        "bambu-studio.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "codex-config-studio",
+      "id": "codex-config-studio-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Codex Config Studio"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "codex-material",
+      "id": "codex-material-msi",
+      "supported": true,
+      "family": "msi",
+      "packageType": "msi",
+      "assetPattern": {
+        "source": "^Codex\\.Studio-[0-9A-Za-z.+-]+-x64\\.msi$",
+        "flags": ""
+      },
+      "installArguments": [
+        "/qn",
+        "/norestart"
+      ],
+      "registryDisplayNames": [
+        "Codex Studio",
+        "Codex Material"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [],
+      "uninstallArguments": []
+    },
+    {
+      "appId": "desktop-material",
+      "id": "desktop-material-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^GitHubDesktopSetup-x64\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "GitHub Desktop",
+        "Desktop Material"
+      ],
+      "launchExecutableNames": [
+        "GitHubDesktop.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "dim-sum-atlas",
+      "id": "dim-sum-atlas-portable-zip",
+      "supported": true,
+      "family": "portable-zip",
+      "packageType": "archive",
+      "assetPattern": {
+        "source": "^DimSumAtlas-v?[0-9A-Za-z.+-]+-windows-x64\\.zip$",
+        "flags": ""
+      },
+      "executableRelativePath": "DimSumAtlas.exe"
+    },
+    {
+      "appId": "farming-game",
+      "id": "farming-game-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^Sprout\\.Hollow-Setup-[0-9A-Za-z.+-]+\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Sprout Hollow",
+        "Sprout Hollow Valley"
+      ],
+      "launchExecutableNames": [
+        "sprout-hollow.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "ha-bambulab",
+      "id": "ha-bambulab-external-home-assistant",
+      "supported": false,
+      "family": "unsupported",
+      "packageType": "unsupported",
+      "blockerCode": "external-target-required",
+      "blocker": "The release is a HACS custom-component ZIP. A fresh Windows installation has no canonical local Home Assistant configuration target, and choosing a remote Home Assistant instance requires account/host authorization that this catalog adapter cannot infer."
+    },
+    {
+      "appId": "home-assistant-ac-defender",
+      "id": "home-assistant-ac-defender-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^AC\\.Defender\\.Controller\\.Setup\\.[0-9A-Za-z.+-]+\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "AC Defender Controller",
+        "Home Assistant AC Defender"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "jdownloader-material",
+      "id": "jdownloader-material-jpackage",
+      "supported": true,
+      "family": "jpackage",
+      "packageType": "jpackage",
+      "assetPattern": {
+        "source": "^JDownloader-Material-windows-x64\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "/quiet",
+        "/norestart"
+      ],
+      "registryDisplayNames": [
+        "JDownloader Material"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [],
+      "uninstallArguments": []
+    },
+    {
+      "appId": "keepassxc",
+      "id": "keepassxc-msi",
+      "supported": true,
+      "family": "msi",
+      "packageType": "msi",
+      "assetPattern": {
+        "source": "^KeePassXC-[0-9A-Za-z.+-]+-snapshot-x64\\.msi$",
+        "flags": ""
+      },
+      "installArguments": [
+        "/qn",
+        "/norestart"
+      ],
+      "registryDisplayNames": [
+        "KeePassXC"
+      ],
+      "launchExecutableNames": [
+        "KeePassXC.exe"
+      ],
+      "uninstallExecutableNames": [],
+      "uninstallArguments": []
+    },
+    {
+      "appId": "libreoffice-material",
+      "id": "libreoffice-material-msi",
+      "supported": true,
+      "family": "msi",
+      "packageType": "msi",
+      "assetPattern": {
+        "source": "^LibreOfficeMaterial-Windows-x64\\.msi$",
+        "flags": ""
+      },
+      "checksumAssetPattern": {
+        "source": "^LibreOfficeMaterial-Windows-x64\\.msi\\.sha256$",
+        "flags": ""
+      },
+      "installArguments": [
+        "/qn",
+        "/norestart"
+      ],
+      "registryDisplayNames": [
+        "LibreOffice Material"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [],
+      "uninstallArguments": []
+    },
+    {
+      "appId": "linux-image-forge",
+      "id": "linux-image-forge-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^LinuxImageForge-[0-9A-Za-z.+-]+-Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Linux Image Forge"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "lowlevel-computer-use-mcp",
+      "id": "lowlevel-computer-use-mcp-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^lowlevel-computer-use-manual-[0-9A-Za-z.+-]+-win-x64\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Low-Level Computer-Use Manual",
+        "Lowlevel Computer Use MCP"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "material-bluemap",
+      "id": "material-bluemap-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^Worldlens-[0-9A-Za-z.+-]+-Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Worldlens",
+        "Material BlueMap"
+      ],
+      "launchExecutableNames": [
+        "Worldlens.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "material-cookie-clicker",
+      "id": "material-cookie-clicker-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^MaterialCookieClicker-Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Material Cookie Clicker"
+      ],
+      "launchExecutableNames": [
+        "MaterialCookieClicker.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "material-designer",
+      "id": "material-designer-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^material-designer-[0-9A-Za-z.+-]+-win-x64-setup\\.exe$",
+        "flags": ""
+      },
+      "checksumAssetPattern": {
+        "source": "^material-designer-[0-9A-Za-z.+-]+-win-x64-setup\\.exe\\.sha256$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Material Designer",
+        "Open Design"
+      ],
+      "launchExecutableNames": [
+        "Material Designer.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "material-download-manager",
+      "id": "material-download-manager-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Material Download Manager"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "material-email",
+      "id": "material-email-nsis",
+      "supported": true,
+      "family": "nsis",
+      "packageType": "nsis",
+      "assetPattern": {
+        "source": "^Material-Email-[0-9A-Za-z.+-]+-Windows-x64\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "/S"
+      ],
+      "registryDisplayNames": [
+        "Material Email"
+      ],
+      "launchExecutableNames": [
+        "Material Email.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Uninstall Material Email.exe"
+      ],
+      "uninstallArguments": [
+        "/S"
+      ]
+    },
+    {
+      "appId": "material-encryption",
+      "id": "material-encryption-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^MaterialEncryption-Setup-[0-9A-Za-z.+-]+\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Material Encryption"
+      ],
+      "launchExecutableNames": [
+        "MaterialEncryption.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "material-ffmpeg",
+      "id": "material-ffmpeg-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^material-ffmpeg-setup-[0-9A-Za-z.+-]+\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "material-ffmpeg",
+        "Material FFmpeg"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "material-gitlab",
+      "id": "material-gitlab-no-reviewed-installer",
+      "supported": false,
+      "family": "unsupported",
+      "packageType": "unsupported",
+      "blockerCode": "no-reviewed-installer",
+      "blocker": "The public repository publishes no release for the Material GitLab catalog product. Its root build-installer.bat produces a source ZIP, while the Windows release workflow packages two separately identified tools, so there is no immutable product installer to verify or run."
+    },
+    {
+      "appId": "material-minecraft-map-editor",
+      "id": "material-minecraft-map-editor-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Material Minecraft Map Editor",
+        "Amulet Map Editor",
+        "Amulet"
+      ],
+      "launchExecutableNames": [
+        "Material Minecraft Map Editor.exe",
+        "Amulet.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "material-nodeterm",
+      "id": "material-nodeterm-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^nodeterm-Setup-[0-9A-Za-z.+-]+\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "nodeterm",
+        "Node Terminal"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "material-office",
+      "id": "material-office-nsis",
+      "supported": true,
+      "family": "nsis",
+      "packageType": "nsis",
+      "assetPattern": {
+        "source": "^Material-Office-[0-9A-Za-z.+-]+-x64-Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "/S"
+      ],
+      "registryDisplayNames": [
+        "Material Office"
+      ],
+      "launchExecutableNames": [
+        "Material Office.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Uninstall Material Office.exe"
+      ],
+      "uninstallArguments": [
+        "/S"
+      ]
+    },
+    {
+      "appId": "material-ollama",
+      "id": "material-ollama-inno",
+      "supported": true,
+      "family": "inno",
+      "packageType": "inno",
+      "assetPattern": {
+        "source": "^OllamaSetup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/SP-"
+      ],
+      "registryDisplayNames": [
+        "Ollama"
+      ],
+      "launchExecutableNames": [
+        "ollama app.exe"
+      ],
+      "uninstallExecutableNames": [
+        "unins000.exe"
+      ],
+      "uninstallArguments": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART"
+      ]
+    },
+    {
+      "appId": "material-sandbox",
+      "id": "material-sandbox-inno",
+      "supported": true,
+      "family": "inno",
+      "packageType": "inno",
+      "assetPattern": {
+        "source": "^Sandboxie-Plus-x64-v[0-9A-Za-z.+-]+\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART",
+        "/SP-"
+      ],
+      "registryDisplayNames": [
+        "Sandboxie-Plus"
+      ],
+      "launchExecutableNames": [
+        "SandMan.exe"
+      ],
+      "uninstallExecutableNames": [
+        "unins000.exe"
+      ],
+      "uninstallArguments": [
+        "/VERYSILENT",
+        "/SUPPRESSMSGBOXES",
+        "/NORESTART"
+      ]
+    },
+    {
+      "appId": "material-tax-reporting",
+      "id": "material-tax-reporting-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^MaterialTaxReporting-[0-9A-Za-z.+-]+-Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Material Tax Reporting"
+      ],
+      "launchExecutableNames": [
+        "MaterialTaxReporting.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "material-tools",
+      "id": "material-tools-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^MaterialTools-Setup-[0-9A-Za-z.+-]+\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Material Tools"
+      ],
+      "launchExecutableNames": [
+        "MaterialTools.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "material-unigetui",
+      "id": "material-unigetui-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^MaterialUniGetUISetup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Material UniGetUI",
+        "MaterialUniGetUI"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "material-vibe-coding",
+      "id": "material-vibe-coding-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^material-vibe-coding-[0-9A-Za-z.+-]+\\.Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Material Vibe Coding"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "material-virtualbox",
+      "id": "material-virtualbox-nsis",
+      "supported": true,
+      "family": "nsis",
+      "packageType": "nsis",
+      "assetPattern": {
+        "source": "^VirtualBox-[0-9A-Za-z.+-]+-Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "/S"
+      ],
+      "registryDisplayNames": [
+        "Oracle VM VirtualBox",
+        "VirtualBox"
+      ],
+      "launchExecutableNames": [
+        "VirtualBox.exe"
+      ],
+      "uninstallExecutableNames": [
+        "uninstall.exe"
+      ],
+      "uninstallArguments": [
+        "/S"
+      ]
+    },
+    {
+      "appId": "material-winforge",
+      "id": "material-winforge-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^WinForge-Material-3-Preview-Setup-[0-9A-Za-z.+-]+\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "WinForge Material 3 Preview",
+        "WinForge"
+      ],
+      "launchExecutableNames": [
+        "WinForge Material 3 Preview.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "material-winscp",
+      "id": "material-winscp-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^WinSCP\\.Material\\.[0-9A-Za-z.+-]+\\.Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "WinSCP Material"
+      ],
+      "launchExecutableNames": [
+        "WinSCPMaterial.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "material-winutil",
+      "id": "material-winutil-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^MaterialSystemUtility-Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Material System Utility",
+        "Material WinUtil"
+      ],
+      "launchExecutableNames": [
+        "Material System Utility.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "material-ytdlp",
+      "id": "material-ytdlp-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^yt-dlp\\.Studio-Setup-[0-9A-Za-z.+-]+\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "yt-dlp Studio"
+      ],
+      "launchExecutableNames": [
+        "yt-dlp Studio.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "meadowmark",
+      "id": "meadowmark-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^Meadowmark-Setup-[0-9A-Za-z.+-]+\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Meadowmark"
+      ],
+      "launchExecutableNames": [
+        "Meadowmark.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "minecraft-server-command-center",
+      "id": "minecraft-server-command-center-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Minecraft Server Command Center"
+      ],
+      "launchExecutableNames": [
+        "Minecraft Server Command Center.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "minecraft-server-studio",
+      "id": "minecraft-server-studio-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^Minecraft\\.Server\\.Studio-[0-9A-Za-z.+-]+-Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Minecraft Server Studio"
+      ],
+      "launchExecutableNames": [
+        "Minecraft Server Studio.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "minecraft-world-downloader",
+      "id": "minecraft-world-downloader-nsis",
+      "supported": true,
+      "family": "nsis",
+      "packageType": "nsis",
+      "assetPattern": {
+        "source": "^WorldDownloaderManager-Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "/S"
+      ],
+      "registryDisplayNames": [
+        "Minecraft World Downloader",
+        "World Downloader Manager"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [
+        "Uninstall.exe"
+      ],
+      "uninstallArguments": [
+        "/S"
+      ]
+    },
+    {
+      "appId": "opencodex",
+      "id": "opencodex-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^opencodex\\.Setup\\.[0-9A-Za-z.+-]+\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "opencodex",
+        "OpenCodex"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "photo-viewer",
+      "id": "photo-viewer-empty-release",
+      "supported": false,
+      "family": "unsupported",
+      "packageType": "unsupported",
+      "blockerCode": "empty-release",
+      "blocker": "The latest public release exists but contains no assets, so there is no installer byte stream to verify or run."
+    },
+    {
+      "appId": "qbittorrent-material",
+      "id": "qbittorrent-material-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^qBittorrent-Material-[0-9A-Za-z.+-]+-windows-x64-Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "qBittorrent Material"
+      ],
+      "launchExecutableNames": [
+        "qbittorrent.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "sprout-hollow-valley",
+      "id": "sprout-hollow-valley-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^Sprout-Hollow-Valley-Setup-[0-9A-Za-z.+-]+\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Sprout Hollow Valley"
+      ],
+      "launchExecutableNames": [
+        "Sprout Hollow Valley.exe"
+      ],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "thunderbird-desktop",
+      "id": "thunderbird-desktop-mozilla-nsis",
+      "supported": true,
+      "family": "mozilla-nsis",
+      "packageType": "nsis",
+      "assetPattern": {
+        "source": "^thunderbird-[0-9A-Za-z.+-]+\\.en-US\\.win64\\.installer\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "-ms"
+      ],
+      "registryDisplayNames": [
+        "Mozilla Thunderbird",
+        "Thunderbird",
+        "Material Mail"
+      ],
+      "launchExecutableNames": [
+        "thunderbird.exe"
+      ],
+      "uninstallExecutableNames": [
+        "helper.exe"
+      ],
+      "uninstallArguments": [
+        "/S"
+      ]
+    },
+    {
+      "appId": "wildline-nation",
+      "id": "wildline-nation-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^Wildline-Nation-Setup-[0-9A-Za-z.+-]+\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Wildline Nation"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "wimforge",
+      "id": "wimforge-portable-zip",
+      "supported": true,
+      "family": "portable-zip",
+      "packageType": "archive",
+      "assetPattern": {
+        "source": "^WimForge-portable-x64-[0-9A-Za-z.+-]+\\.zip$",
+        "flags": ""
+      },
+      "executableRelativePath": "WimForge.exe"
+    },
+    {
+      "appId": "win-ssh-copy-id",
+      "id": "win-ssh-copy-id-no-release",
+      "supported": false,
+      "family": "unsupported",
+      "packageType": "unsupported",
+      "blockerCode": "no-release",
+      "blocker": "The public repository has no published release, so there is no immutable installer asset to verify or run."
+    },
+    {
+      "appId": "winforge",
+      "id": "winforge-portable-zip",
+      "supported": true,
+      "family": "portable-zip",
+      "packageType": "archive",
+      "assetPattern": {
+        "source": "^WinForge-portable-x64-[0-9A-Za-z.+-]+\\.zip$",
+        "flags": ""
+      },
+      "executableRelativePath": "WinForge.exe"
+    }
+  ]
+}
