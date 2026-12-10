@@ -37,7 +37,7 @@ describe('tab workspace contract', () => {
   it('round-trips the shipped default workspace', () => {
     const parsed = tabWorkspaceSchema.parse(clone(DEFAULT_TAB_WORKSPACE));
     expect(parsed).toEqual(DEFAULT_TAB_WORKSPACE);
-    expect(parsed.tabs.map((tab) => tab.order)).toEqual([0, 1, 2, 3, 4, 5, 6]);
+    expect(parsed.tabs.map((tab) => tab.order)).toEqual(DEFAULT_TAB_WORKSPACE.tabs.map((_, index) => index));
   });
 
   it('rejects unknown and duplicated tab ids', () => {
@@ -366,5 +366,17 @@ describe('command registry reachability', () => {
     ]) {
       expect(commands.has(command)).toBe(true);
     }
+  });
+});
+
+describe('private apps tab', () => {
+  it('adds the private apps tab to a stored workspace that predates it, right after Discover', async () => {
+    const { migrateWorkspaceDocument } = await import('../src/main/workspace-service');
+    const legacy = JSON.parse(JSON.stringify(DEFAULT_TAB_WORKSPACE)) as { tabs: Array<{ id: string; order: number }> };
+    legacy.tabs = legacy.tabs.filter((tab) => tab.id !== 'private');
+    const migrated = migrateWorkspaceDocument(legacy) as { tabs: Array<{ id: string; open: boolean }> };
+    expect(migrated.tabs.map((tab) => tab.id).slice(0, 2)).toEqual(['catalog', 'private']);
+    expect(migrated.tabs.find((tab) => tab.id === 'private')?.open).toBe(true);
+    expect(tabWorkspaceSchema.safeParse(migrated).success).toBe(true);
   });
 });

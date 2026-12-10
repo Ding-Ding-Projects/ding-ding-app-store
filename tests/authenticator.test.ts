@@ -84,6 +84,6 @@ describe('workspace migration for the new destination tab', () => {
     legacy.tabs = legacy.tabs.filter((tab) => (tab as { id: string }).id !== 'authenticator');
     const migrated = migrateWorkspaceDocument(legacy) as { tabs: Array<{ id: string; order: number }> };
     expect(migrated.tabs.map((tab) => tab.id)).toEqual(TAB_IDS);
-    expect(migrated.tabs.map((tab) => tab.order)).toEqual([0, 1, 2, 3, 4, 5, 6]);
+    expect(migrated.tabs.map((tab) => tab.order)).toEqual(TAB_IDS.map((_, index) => index));
   });
 });

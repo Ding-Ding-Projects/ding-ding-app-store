@@ -64,6 +64,12 @@ The catalog now contains **forty-nine records**, of which **forty-four** have re
 | Wildline Nation | Squirrel | Latest public release provides a reviewed Windows setup executable; its current release asset is confirmed unsigned. |
 | Linux Image Forge | Squirrel | Latest public release provides a reviewed Windows setup executable; its current release asset is confirmed unsigned. |
 | Material Vibe Coding | Squirrel | Latest public release provides a reviewed Windows setup executable; its current release asset is confirmed unsigned. |
+| Material VM Labs | Squirrel | `MaterialVmLabsSetup.exe` with `RELEASES`, a full `.nupkg` and GitHub SHA-256 digests (read 2026-12-10); blocked until clean-Windows proof. |
+| Material File Encryptor | Squirrel | `MaterialFileEncryptor-Setup.exe` with `RELEASES`, a full `.nupkg` and GitHub SHA-256 digests (read 2026-12-10); blocked until clean-Windows proof. |
+| Download Manager | Squirrel | `Setup.exe` (the separate deploy setup is not selected) with `RELEASES`, a full `.nupkg` and GitHub SHA-256 digests (read 2026-12-10); blocked until clean-Windows proof. |
+| Map Editor | Squirrel | `Map.EditorSetup.exe` (the deploy setup is not selected) with `RELEASES`, a full `.nupkg` and GitHub SHA-256 digests (read 2026-12-10); blocked until clean-Windows proof. |
+| Material Asus Router | Squirrel | `Material-Asus-Router-Setup.exe` with `RELEASES`, a full `.nupkg` and GitHub SHA-256 digests (read 2026-12-10); blocked until clean-Windows proof. |
+| Home Assistant Material Deploy Assistant | Squirrel | `HAM-Deploy-Assistant-Setup.exe` with `RELEASES`, a full `.nupkg` and GitHub SHA-256 digests (read 2026-12-10); blocked until clean-Windows proof. |
 | Photo Viewer | Unavailable | Public `v0.1.0` release contains zero assets. Its source declares a future NSIS target but no published installer exists. |
 | Material GitLab | Unavailable | The public repository has no product release. Its root installer script emits a source ZIP, and its Windows workflow publishes two separately identified tools rather than a Material GitLab product installer. |
 | Material Tax Reporting | Squirrel | `MaterialTaxReporting-0.1.36001-Setup.exe`; release `v0.1.36001` also publishes `RELEASES` and a full package from the exact root `build.bat` and `build-installer.bat` route. |
