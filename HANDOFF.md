@@ -1,5 +1,15 @@
 # Handoff
 
+## 2026-12-10 — Glass skin, private apps, six new catalog rows
+
+- Branch `ai/feature/private-apps-one-click`.
+- Added the **Private apps** tab (runtime-only, from the signed-in GitHub CLI) with one action per app: digest-verified install, or clone + GitHub Actions build + install. Repositories are cloned automatically.
+- Added a glass skin (`src/renderer/styles/glass.css`) and design boards in `design/glass-private-apps-2026-12/`.
+- Added six public catalog rows with reviewed Squirrel adapters, all `blocked-until-proof`.
+- Local checks: renderer and main type-check pass; `vite build` passes; new unit tests pass. The full Vitest run has 13 failing tests that also fail on the default branch before this change (adapter/doc pin drift, Windows-only path tests, gh bootstrap) plus the generated-catalog-docs test that needs the documentation generator, which already fails on the default branch with `jdownloader-material: proof status must be blocked-until-proof`.
+- Not verified: no packaged Windows run, no real private install or build, no screenshots.
+- Next: packaged Windows proof; Open and uninstall for private apps; private rows in the command palette; repair the documentation generator.
+
 ## 2026-11-03 tram green redesign and build repair
 
 - The CI and Release workflows had failed on `main` since 2026-09-18 with TS2345 in `src/main/install-adapters.ts`: a merge had restored the retired `bambu-studio-nsis` adapter line while the adapter ID list, catalog and tests use `bambu-studio-squirrel`. The Squirrel line reviewed in `761fdeb` is restored. `npm run build` passes locally.

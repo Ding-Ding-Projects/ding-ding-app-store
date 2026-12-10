@@ -23,6 +23,7 @@ This is a sanitized public mirror of the applicable shared project rules. Update
 ## Catalog and execution safety
 
 - Catalog only reviewed public Ding Ding Projects applications. Never expose private repositories, secrets, internal builders, probes, or infrastructure as consumer apps.
+- Owner decision (2026-12-10): the Private apps tab may list private repositories at runtime, read only from the user's own signed-in GitHub CLI. Nothing private is committed, cataloged, documented by name, or published. Each private app offers one action: install a digest-verified Squirrel or MSI release, or clone, build on GitHub Actions and install.
 - The renderer may submit only typed application identifiers and user decisions. It never supplies shell commands, executable paths, download URLs, installer arguments, or raw filesystem locations.
 - Installer adapters are reviewed per application. Require bounded HTTPS downloads, allowlisted origins, immutable release metadata, SHA-256 verification, fixed shell-free arguments, hidden child processes, cancellation, and honest exit results.
 - Never infer silent or uninstall arguments for opaque executables. Uninstall only through the exact recorded/discovered entry.

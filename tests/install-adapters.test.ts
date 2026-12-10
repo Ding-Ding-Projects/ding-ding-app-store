@@ -41,6 +41,7 @@ const EXPECTED_APP_IDS = [
   'minecraft-server-command-center', 'minecraft-server-studio', 'sprout-hollow-valley',
   'material-vibe-coding', 'aws-command-cockpit', 'material-nodeterm', 'material-ffmpeg',
   'material-unigetui', 'material-ytdlp', 'codex-config-studio', 'wildline-nation', 'linux-image-forge',
+  'material-vm-labs', 'material-file-encryptor', 'download-manager', 'map-editor', 'material-asus-router', 'ham-deploy-assistant',
 ] as const;
 
 const LATEST_ASSET_FIXTURES: Readonly<Record<string, string>> = {
@@ -89,6 +90,12 @@ const LATEST_ASSET_FIXTURES: Readonly<Record<string, string>> = {
   'codex-config-studio': 'Setup.exe',
   'wildline-nation': 'Wildline-Nation-Setup-0.8.14.exe',
   'linux-image-forge': 'LinuxImageForge-0.2.9-Setup.exe',
+  'material-vm-labs': 'MaterialVmLabsSetup.exe',
+  'material-file-encryptor': 'MaterialFileEncryptor-Setup.exe',
+  'download-manager': 'Setup.exe',
+  'map-editor': 'Map.EditorSetup.exe',
+  'material-asus-router': 'Material-Asus-Router-Setup.exe',
+  'ham-deploy-assistant': 'HAM-Deploy-Assistant-Setup.exe',
 };
 
 describe('hand-written 49-row universal install adapter coverage', () => {

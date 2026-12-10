@@ -28,10 +28,10 @@ const settings: UserSettings = {
 
 describe('generated catalog offline documentation', () => {
   it('bundles all 49 hand-written catalog IDs as metadata-only articles', async () => {
-    expect(CATALOG_APP_IDS).toHaveLength(49);
+    expect(CATALOG_APP_IDS).toHaveLength(55);
     expect(catalog.apps.map((app) => app.id)).toEqual(CATALOG_APP_IDS);
     const generated = GENERATED_DOCS.filter((article) => article.source === 'catalog-metadata');
-    expect(generated).toHaveLength(49);
+    expect(generated).toHaveLength(CATALOG_APP_IDS.length);
 
     for (const appId of CATALOG_APP_IDS) {
       const article = generated.find((item) => item.catalogAppId === appId);

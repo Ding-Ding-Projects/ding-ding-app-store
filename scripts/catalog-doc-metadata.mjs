@@ -58,6 +58,12 @@ export const CATALOG_ADAPTER_DOCUMENTATION = Object.freeze({
   'codex-config-studio': { adapterId: 'codex-config-studio-squirrel', status: 'reviewed', family: 'Squirrel.Windows', proofStatus: 'blocked-until-proof' },
   'wildline-nation': { adapterId: 'wildline-nation-squirrel', status: 'reviewed', family: 'Squirrel.Windows', proofStatus: 'blocked-until-proof' },
   'linux-image-forge': { adapterId: 'linux-image-forge-squirrel', status: 'reviewed', family: 'Squirrel.Windows', proofStatus: 'blocked-until-proof' },
+  'material-vm-labs': { adapterId: 'material-vm-labs-squirrel', status: 'reviewed', family: 'Squirrel.Windows', proofStatus: 'blocked-until-proof' },
+  'material-file-encryptor': { adapterId: 'material-file-encryptor-squirrel', status: 'reviewed', family: 'Squirrel.Windows', proofStatus: 'blocked-until-proof' },
+  'download-manager': { adapterId: 'download-manager-squirrel', status: 'reviewed', family: 'Squirrel.Windows', proofStatus: 'blocked-until-proof' },
+  'map-editor': { adapterId: 'map-editor-squirrel', status: 'reviewed', family: 'Squirrel.Windows', proofStatus: 'blocked-until-proof' },
+  'material-asus-router': { adapterId: 'material-asus-router-squirrel', status: 'reviewed', family: 'Squirrel.Windows', proofStatus: 'blocked-until-proof' },
+  'ham-deploy-assistant': { adapterId: 'ham-deploy-assistant-squirrel', status: 'reviewed', family: 'Squirrel.Windows', proofStatus: 'blocked-until-proof' },
 });
 
 export function catalogArticleId(appId) {

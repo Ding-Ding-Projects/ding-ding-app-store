@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Private apps states, glass</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#8FF0C8}a:hover{color:#C8FFE6}
+button{font:inherit;cursor:pointer}
+.g{backdrop-filter:blur(var(--blur)) saturate(170%);-webkit-backdrop-filter:blur(var(--blur)) saturate(170%)}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.08)}}
+@keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shine{from{background-position:-300px 0}to{background-position:600px 0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--ring)}50%{box-shadow:0 0 0 12px transparent}}
+.mv .blob{animation:drift 14s ease-in-out infinite}
+.mv .blob.b2{animation-duration:18s;animation-direction:reverse}
+.mv .rise{animation:rise .6s cubic-bezier(.2,0,0,1) both}
+.mv .lift{transition:transform .25s cubic-bezier(.2,0,0,1),box-shadow .25s}
+.mv .lift:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 24px 60px rgb(0 0 0/28%)}
+.mv .now{animation:pulse 1.6s ease-in-out infinite}
+.mv .shine{background-image:linear-gradient(100deg,transparent 0,rgb(255 255 255/.18) 40%,transparent 60%);background-size:300px 100%;background-repeat:no-repeat;animation:shine 2.4s linear infinite}
+</style>
+</helmet>
+<div class="{{motionClass}}" style="--blur:{{blur}}px;--ring:{{ring}};position:relative;width:1280px;height:820px;box-sizing:border-box;overflow:hidden;background:{{ground}};color:{{fg}};font-family:'Inter Tight','Segoe UI Variable',system-ui,sans-serif">
+  <div aria-hidden="true" class="blob" style="position:absolute;left:-120px;top:-160px;width:620px;height:620px;border-radius:50%;background:{{blobA}};filter:blur(90px);opacity:.85"></div>
+  <div aria-hidden="true" class="blob b2" style="position:absolute;right:-160px;top:120px;width:560px;height:560px;border-radius:50%;background:{{blobB}};filter:blur(100px);opacity:.75"></div>
+  <div aria-hidden="true" class="blob" style="position:absolute;left:38%;bottom:-260px;width:640px;height:520px;border-radius:50%;background:{{blobC}};filter:blur(110px);opacity:.7"></div>
+  <header class="g" style="position:absolute;left:16px;right:16px;top:14px;height:54px;display:flex;align-items:center;gap:12px;padding:0 10px 0 16px;border-radius:20px;background:{{glass}};border:1px solid {{edge}};box-shadow:inset 0 1px 0 {{hi}}">
+    <svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30"><rect width="30" height="30" rx="10" fill="{{accent}}"></rect><rect x="8" y="9" width="14" height="10" rx="3" fill="none" stroke="#fff" stroke-width="2"></rect><path d="M10 23h10M15 5v4" stroke="#fff" stroke-width="2" stroke-linecap="round"></path></svg>
+    <div style="display:flex;flex-direction:column;line-height:1.15;min-width:150px"><strong style="font-size:14px;font-weight:700">Ding Ding App Store</strong><span style="font-size:11px;color:{{muted}}">v0.4.0 · updated 10 Dec 2026 16:20 EST</span></div>
+    <button aria-label="Open command palette" style="display:flex;align-items:center;gap:10px;width:400px;height:38px;margin:0 auto;padding:0 6px 0 14px;border:1px solid {{edge}};border-radius:19px;background:{{field}};color:{{muted}};text-align:left"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span style="flex:1;font-size:13px">Search everything</span><span style="padding:3px 8px;border-radius:8px;background:{{chip}};font:600 11px 'JetBrains Mono',monospace;color:{{fg}}">.*</span><span style="padding:3px 8px;border-radius:8px;background:{{chip}};font-size:11px;font-weight:600;color:{{fg}}">Ctrl+Shift+F</span></button>
+    <div role="group" aria-label="Language" style="display:flex;padding:3px;border-radius:16px;background:{{field}};border:1px solid {{edge}}"><sc-for list="{{langs}}" as="l" hint-placeholder-count="3"><button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="height:28px;padding:0 10px;border:0;border-radius:13px;background:{{l.bg}};color:{{l.ink}};font-size:12px;font-weight:650">{{l.label}}</button></sc-for></div>
+    <button aria-label="Notifications, 3 new" style="position:relative;width:40px;height:40px;border:0;border-radius:20px;background:transparent;color:{{fg}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg><span style="position:absolute;right:6px;top:6px;min-width:16px;height:16px;border-radius:8px;background:{{accent}};color:#fff;font-size:10px;font-weight:800;line-height:16px">3</span></button>
+    <button aria-label="Take a tour" style="width:40px;height:40px;border:0;border-radius:20px;background:transparent;color:{{fg}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.5"></path></svg></button>
+    <div style="display:flex"><button aria-label="Minimize" style="width:40px;height:40px;border:0;background:transparent;color:{{fg}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path></svg></button><button aria-label="Maximize" style="width:40px;height:40px;border:0;background:transparent;color:{{fg}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg></button><button aria-label="Close window" style="width:40px;height:40px;border:0;border-radius:0 14px 14px 0;background:transparent;color:{{fg}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+  </header>
+  <nav class="g" aria-label="Tabs" style="position:absolute;left:16px;top:82px;bottom:16px;width:216px;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;padding:12px 10px;border-radius:22px;background:{{glass}};border:1px solid {{edge}};box-shadow:inset 0 1px 0 {{hi}}">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:2px 8px 8px;font-size:11px;font-weight:700;letter-spacing:.08em;color:{{muted}}"><span>TABS · ALL OPEN</span><span>8</span></div>
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="8"><a href="{{t.href}}" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:14px;background:{{t.bg}};border:1px solid {{t.border}};color:{{fg}};font-size:13px;font-weight:{{t.weight}};text-decoration:none"><span style="width:6px;height:6px;border-radius:3px;background:{{t.group}}"></span><span style="flex:1">{{t.label}}</span><span style="font-size:11px;color:{{muted}}">{{t.tail}}</span></a></sc-for>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;background:{{field}};border:1px solid {{edge}}">
+      <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px"><span>Funny level</span><strong>{{funny}}</strong></div>
+      <div style="height:6px;border-radius:3px;background:{{chip}}"><div style="width:{{funnyPct}}%;height:100%;border-radius:3px;background:{{accent}}"></div></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px"><span>Dialog emoji</span><span style="width:34px;height:20px;border-radius:10px;background:{{accent}};position:relative"><span style="position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:8px;background:#fff"></span></span></div>
+    </div>
+  </nav>
+  <main class="g" style="position:absolute;left:248px;right:16px;top:82px;bottom:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:40px;border-radius:26px;background:{{glass}};border:1px solid {{edge}};box-shadow:inset 0 1px 0 {{hi}};text-align:center">
+    <sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:820px">
+        <sc-for list="{{skeletons}}" as="k" hint-placeholder-count="5"><div class="shine" style="height:72px;border-radius:22px;background-color:{{field}};border:1px solid {{edge}}"></div></sc-for>
+        <span role="status" style="font-size:13px;color:{{muted}}">{{loadingText}}</span>
+      </div>
+    </sc-if>
+    <sc-if value="{{message}}" hint-placeholder-val="{{ true }}">
+      <span class="now" style="display:grid;place-items:center;width:104px;height:104px;border-radius:34px;background:{{tint}};border:1px solid {{edge}};color:{{iconInk}}"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path><circle cx="12" cy="16" r="1.3"></circle></svg></span>
+      <h1 style="margin:0;font-size:34px;font-weight:800;letter-spacing:-.02em">{{title}}</h1>
+      <p style="margin:0;max-width:600px;font-size:15px;line-height:1.55;color:{{muted}}">{{body}}</p>
+      <div style="display:flex;align-items:center;gap:8px;padding:10px 10px 10px 18px;border-radius:16px;background:rgb(0 0 0 / 35%);border:1px solid {{edge}}"><code style="font:500 14px 'JetBrains Mono',monospace;color:#B9F7DE">{{cmd}}</code><button style="height:30px;padding:0 12px;border:0;border-radius:10px;background:{{chip}};color:#F2F6FF;font-size:12px;font-weight:650">Copy</button></div>
+      <div style="display:flex;gap:10px"><button style="height:44px;padding:0 24px;border:0;border-radius:22px;background:{{accent}};color:#04140D;font-size:14px;font-weight:750">{{primary}}</button><button style="height:44px;padding:0 20px;border:1px solid {{edge}};border-radius:22px;background:{{field}};color:{{fg}};font-size:14px;font-weight:600">Read the guide</button></div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2BD9A0","options":["#2BD9A0","#6C8CFF","#FF7A59","#C77DFF"]},"motion":{"editor":"boolean","default":true},"dark":{"editor":"boolean","default":true},"blur":{"editor":"range","min":0,"max":48,"step":2,"default":28,"unit":"px"},"language":{"editor":"enum","options":["English","Cantonese","Bilingual"],"default":"English"},"funny":{"editor":"int","min":0,"max":5,"default":3},"stage":{"editor":"enum","options":["missing","signed-out","loading","empty","error"],"default":"signed-out"},"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#2BD9A0';
+    const dark = this.props.dark ?? true;
+    const motion = this.props.motion ?? true;
+    const blur = this.props.blur ?? 28;
+    const lang = this.state.lang ?? (this.props.language ?? 'English');
+    const t = dark
+      ? { ground:'#070B14', fg:'#F2F6FF', muted:'#AEB8CC', glass:'rgb(255 255 255 / 7%)', glass2:'rgb(255 255 255 / 11%)', field:'rgb(255 255 255 / 6%)', chip:'rgb(255 255 255 / 12%)', edge:'rgb(255 255 255 / 16%)', hi:'rgb(255 255 255 / 22%)', blobA:'#1B6BFF', blobB:'#9B3DFF', blobC:'#00C98D' }
+      : { ground:'#EEF2FA', fg:'#0E1524', muted:'#4A5568', glass:'rgb(255 255 255 / 55%)', glass2:'rgb(255 255 255 / 72%)', field:'rgb(255 255 255 / 60%)', chip:'rgb(14 21 36 / 8%)', edge:'rgb(255 255 255 / 85%)', hi:'rgb(255 255 255 / 95%)', blobA:'#8EC5FF', blobB:'#E0B3FF', blobC:'#8FF0C8' };
+    const mix = (p) => 'color-mix(in srgb, ' + accent + ' ' + p + '%, transparent)';
+    const L = (en, yue) => lang === 'Cantonese' ? yue : lang === 'Bilingual' ? en + ' · ' + yue : en;
+    const langs = [['English','EN'],['Cantonese','粵'],['Bilingual','EN/粵']].map((x) => ({ label:x[1], on:String(lang === x[0]), bg: lang === x[0] ? accent : 'transparent', ink: lang === x[0] ? '#04140D' : t.fg, pick: () => this.setState({ lang: x[0] }) }));
+    const tabDefs = [['Discover','搵 App','Main.dc.html','49','#2BD9A0'],['Private apps','私人 App','Private.dc.html','5','#C77DFF'],['Installed','已安裝','#','12','#6C8CFF'],['Updates','更新','#','2','#6C8CFF'],['Authenticator','驗證器','#','','#FFB547'],['Documentation','文件','#','','#FFB547'],['Activity','記錄','#','','#AEB8CC'],['Settings','設定','#','','#AEB8CC']];
+    const tabs = tabDefs.map((d) => { const on = d[2] === 'Private.dc.html'; return { label: L(d[0], d[1]), href: d[2], tail: on ? '×' : d[3], group: d[4], bg: on ? mix(22) : 'transparent', border: on ? mix(45) : 'transparent', weight: on ? 700 : 500 }; });
+    const funny = this.props.funny ?? 3;
+    const base = { ...t, accent, blur, ring: mix(45), motionClass: motion ? 'mv' : 'still', langs, tabs, funny, funnyPct: funny * 20 };
+    const stage = this.props.stage ?? 'signed-out';
+    const copy = {
+      'missing': [L('GitHub CLI not found','搵唔到 GitHub CLI'),'Private apps come from your own GitHub account through the GitHub CLI. Install it, sign in once, and they appear here. The public catalog keeps working without it.','winget install GitHub.cli','Check again'],
+      'signed-out': [L('Sign in to see your private apps','登入先睇到私人 app'),'The GitHub CLI is installed but not signed in. Sign in once in a terminal. The App Store never sees your token; it only asks the CLI what you can reach.','gh auth login','Check again'],
+      'empty': [L('No private apps yet','未有私人 app'),'You are signed in, but none of the private repositories you can reach have a Windows installer release or a release workflow to build one.','gh repo list Ding-Ding-Projects --visibility private','Refresh'],
+      'error': [L('Could not reach GitHub','連唔到 GitHub'),'The GitHub CLI answered with an error. Installed apps are unaffected. The App Store retries on its own every few minutes.','gh: HTTP 502 (api.github.com)','Retry now']
+    };
+    const c = copy[stage] ?? copy['signed-out'];
+    const bad = stage === 'error';
+    return { ...base, loading: stage === 'loading', message: stage !== 'loading', skeletons:[1,2,3,4,5], loadingText: L('Asking the GitHub CLI for your private repositories…','問緊 GitHub CLI 你嘅私人 repository…'),
+      title:c[0], body:c[1], cmd:c[2], primary:c[3], tint: bad ? 'rgb(255 90 90 / 22%)' : mix(22), iconInk: bad ? '#FF8A8A' : accent };
+  }
+}
+</script>
+</body>
+</html>

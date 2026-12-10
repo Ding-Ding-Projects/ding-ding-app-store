@@ -7,6 +7,14 @@
 
 ## In progress — 0.1.0
 
+- [x] Private apps tab from the signed-in GitHub CLI with one-click install and one-click clone, build and install
+- [x] Glass skin and glass redesign boards in `design/glass-private-apps-2026-12/`
+- [x] Six more public catalog rows with reviewed Squirrel adapters (blocked until lifecycle proof)
+- [ ] Packaged Windows proof of private install and build-and-install
+- [ ] Launch (**Open**) and uninstall for private apps
+- [ ] Private rows in the command palette and a private-tab guided tour
+- [ ] Repair the catalog documentation generator (`jdownloader-material` proof-status drift) so the six new rows get generated offline articles
+
 - [x] Public repository and isolated Electron/React/TypeScript foundation
 - [x] Reviewed public-app catalog and stable-release discovery
 - [x] Sandboxed renderer, typed IPC, and fixed installer boundary

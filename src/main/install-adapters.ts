@@ -15,6 +15,7 @@ export const CATALOG_APP_IDS = [
   'minecraft-server-command-center', 'minecraft-server-studio', 'sprout-hollow-valley',
   'material-vibe-coding', 'aws-command-cockpit', 'material-nodeterm', 'material-ffmpeg',
   'material-unigetui', 'material-ytdlp', 'codex-config-studio', 'wildline-nation', 'linux-image-forge',
+  'material-vm-labs', 'material-file-encryptor', 'download-manager', 'map-editor', 'material-asus-router', 'ham-deploy-assistant',
 ] as const;
 
 export type CatalogAppId = (typeof CATALOG_APP_IDS)[number];
@@ -36,6 +37,7 @@ export const INSTALL_ADAPTER_IDS = [
   'material-vibe-coding-squirrel', 'aws-command-cockpit-squirrel', 'material-nodeterm-squirrel',
   'material-ffmpeg-squirrel', 'material-unigetui-squirrel', 'material-ytdlp-squirrel',
   'codex-config-studio-squirrel', 'wildline-nation-squirrel', 'linux-image-forge-squirrel',
+  'material-vm-labs-squirrel', 'material-file-encryptor-squirrel', 'download-manager-squirrel', 'map-editor-squirrel', 'material-asus-router-squirrel', 'ham-deploy-assistant-squirrel',
 ] as const;
 
 export type InstallAdapterId = (typeof INSTALL_ADAPTER_IDS)[number];
@@ -208,6 +210,12 @@ export const INSTALL_ADAPTERS: Readonly<Record<CatalogAppId, InstallAdapter>> = 
   'codex-config-studio': squirrel('codex-config-studio-squirrel', 'codex-config-studio', /^Setup\.exe$/, ['Codex Config Studio'], ['latest Setup.exe verified Authenticode NotSigned on 2026-08-22; desktop/electron-builder.config.cjs: Codex Config Studio identity'], undefined, []),
   'wildline-nation': squirrel('wildline-nation-squirrel', 'wildline-nation', /^Wildline-Nation-Setup-[0-9A-Za-z.+-]+\.exe$/, ['Wildline Nation'], ['latest Wildline-Nation-Setup.exe verified Authenticode NotSigned on 2026-08-22; package.json: Squirrel.Windows target'], undefined, []),
   'linux-image-forge': squirrel('linux-image-forge-squirrel', 'linux-image-forge', /^LinuxImageForge-[0-9A-Za-z.+-]+-Setup\.exe$/, ['Linux Image Forge'], ['latest LinuxImageForge Setup.exe verified Authenticode NotSigned on 2026-08-22; assets/icon.ico first-party identity'], undefined, []),
+  'material-vm-labs': squirrel('material-vm-labs-squirrel', 'material-vm-labs', /^MaterialVmLabsSetup\.exe$/, ['Material VM Labs'], ['release v0.1.0-build00095 publishes MaterialVmLabsSetup.exe, RELEASES and a full .nupkg with GitHub SHA-256 digests (read 2026-12-10)'], undefined, []),
+  'material-file-encryptor': squirrel('material-file-encryptor-squirrel', 'material-file-encryptor', /^MaterialFileEncryptor-Setup\.exe$/, ['Material File Encryptor'], ['release v1.1189.1 publishes MaterialFileEncryptor-Setup.exe, RELEASES and a full .nupkg with GitHub SHA-256 digests (read 2026-12-10)'], undefined, []),
+  'download-manager': squirrel('download-manager-squirrel', 'download-manager', /^Setup\.exe$/, ['Download Manager'], ['release v1.0.56.1 publishes Setup.exe, RELEASES and DownloadManager full .nupkg with GitHub SHA-256 digests (read 2026-12-10); the separate DeployAssistantSetup.exe is not selected'], undefined, []),
+  'map-editor': squirrel('map-editor-squirrel', 'map-editor', /^Map\.EditorSetup\.exe$/, ['Map Editor'], ['release v0.1.269 publishes Map.EditorSetup.exe, RELEASES-MapEditor and a full .nupkg with GitHub SHA-256 digests (read 2026-12-10); the deploy setup is not selected'], undefined, []),
+  'material-asus-router': squirrel('material-asus-router-squirrel', 'material-asus-router', /^Material-Asus-Router-Setup\.exe$/, ['Material Asus Router'], ['release v0.1.0-147 publishes Material-Asus-Router-Setup.exe, RELEASES and a full .nupkg with GitHub SHA-256 digests (read 2026-12-10)'], undefined, []),
+  'ham-deploy-assistant': squirrel('ham-deploy-assistant-squirrel', 'ham-deploy-assistant', /^HAM-Deploy-Assistant-Setup\.exe$/, ['HAM Deploy Assistant'], ['release v2026.11.3.591 publishes HAM-Deploy-Assistant-Setup.exe and a full .nupkg with GitHub SHA-256 digests (read 2026-12-10)'], undefined, []),
 };
 
 export function adapterFor(appId: string): InstallAdapter {

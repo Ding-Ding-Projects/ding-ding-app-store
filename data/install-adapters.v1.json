@@ -147,6 +147,31 @@
       "executableRelativePath": "DimSumAtlas.exe"
     },
     {
+      "appId": "download-manager",
+      "id": "download-manager-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Download Manager"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
       "appId": "farming-game",
       "id": "farming-game-squirrel",
       "supported": true,
@@ -182,6 +207,31 @@
       "packageType": "unsupported",
       "blockerCode": "external-target-required",
       "blocker": "The release is a HACS custom-component ZIP. A fresh Windows installation has no canonical local Home Assistant configuration target, and choosing a remote Home Assistant instance requires account/host authorization that this catalog adapter cannot infer."
+    },
+    {
+      "appId": "ham-deploy-assistant",
+      "id": "ham-deploy-assistant-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^HAM-Deploy-Assistant-Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "HAM Deploy Assistant"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
     },
     {
       "appId": "home-assistant-ac-defender",
@@ -319,6 +369,56 @@
       "registryDisplayNames": [
         "Low-Level Computer-Use Manual",
         "Lowlevel Computer Use MCP"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "map-editor",
+      "id": "map-editor-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^Map\\.EditorSetup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Map Editor"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "material-asus-router",
+      "id": "material-asus-router-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^Material-Asus-Router-Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Material Asus Router"
       ],
       "launchExecutableNames": [],
       "uninstallExecutableNames": [
@@ -510,6 +610,31 @@
       "registryDisplayNames": [
         "material-ffmpeg",
         "Material FFmpeg"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
+      ]
+    },
+    {
+      "appId": "material-file-encryptor",
+      "id": "material-file-encryptor-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^MaterialFileEncryptor-Setup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Material File Encryptor"
       ],
       "launchExecutableNames": [],
       "uninstallExecutableNames": [
@@ -803,6 +928,31 @@
       ],
       "uninstallArguments": [
         "/S"
+      ]
+    },
+    {
+      "appId": "material-vm-labs",
+      "id": "material-vm-labs-squirrel",
+      "supported": true,
+      "family": "squirrel",
+      "packageType": "squirrel",
+      "assetPattern": {
+        "source": "^MaterialVmLabsSetup\\.exe$",
+        "flags": ""
+      },
+      "installArguments": [
+        "--silent"
+      ],
+      "registryDisplayNames": [
+        "Material VM Labs"
+      ],
+      "launchExecutableNames": [],
+      "uninstallExecutableNames": [
+        "Update.exe"
+      ],
+      "uninstallArguments": [
+        "--uninstall",
+        "-s"
       ]
     },
     {

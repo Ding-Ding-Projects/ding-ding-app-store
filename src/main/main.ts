@@ -36,6 +36,8 @@ import { PersonalVocabularyService } from './personal-vocabulary-service.js';
 import { HistoryAccessService, type HistoryAccessUnlockRequest } from './history-access-service.js';
 import { AuthenticatorHistoryParticipant } from './authenticator-history-participant.js';
 import { AppOperationCoordinator } from './app-operation-coordinator.js';
+import { PrivateAppsService } from './private-apps-service.js';
+import { PRIVATE_APPS_ORGANIZATION, privateRepositoryNameSchema } from '../shared/private-apps.js';
 
 const scheduleTaskSchema = z.enum(['self-update', 'catalog-refresh']);
 const PRODUCT_NAME = 'Ding Ding App Store';
@@ -295,6 +297,33 @@ void app.whenReady().then(async () => {
         return result;
       },
     },
+  });
+  const privateApps = new PrivateAppsService({
+    dataDirectory: app.getPath('userData'),
+    emit: (event) => { if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('private-apps:event', event); },
+  });
+  const fromMainWindow = (event: Electron.IpcMainInvokeEvent) => event.sender === mainWindow?.webContents;
+  ipcMain.handle('private-apps:list', (event, refresh: unknown) => {
+    if (!fromMainWindow(event)) return Promise.reject(new Error('Blocked private apps request from an unknown renderer.'));
+    const cached = privateApps.snapshot();
+    return refresh === true || !cached ? privateApps.list() : cached;
+  });
+  ipcMain.handle('private-apps:start', (event, request: unknown) => fromMainWindow(event) ? privateApps.start(request) : { ok: false, message: 'Blocked private apps request from an unknown renderer.' });
+  ipcMain.handle('private-apps:cancel', (event, request: unknown) => fromMainWindow(event) ? privateApps.cancel(request) : { ok: false, message: 'Blocked private apps request from an unknown renderer.' });
+  ipcMain.handle('private-apps:job', (event) => fromMainWindow(event) ? privateApps.currentJob() : null);
+  ipcMain.handle('private-apps:open', async (event, request: unknown) => {
+    if (!fromMainWindow(event) || !request || typeof request !== 'object') return { ok: false, message: 'Blocked private apps request.' };
+    const { repository, target } = request as { repository?: unknown; target?: unknown };
+    const name = privateRepositoryNameSchema.safeParse(repository);
+    const known = name.success ? privateApps.snapshot()?.apps.find((candidate) => candidate.repository === name.data) : undefined;
+    if (!known) return { ok: false, message: 'That private app is not in the latest list.' };
+    if (target === 'repository') { await shell.openExternal(`https://github.com/${PRIVATE_APPS_ORGANIZATION}/${known.repository}`); return { ok: true, message: 'Opened on GitHub.' }; }
+    if (target === 'clone') {
+      const folder = path.join(privateApps.clonesRoot, known.repository);
+      const error = await shell.openPath(folder);
+      return error ? { ok: false, message: 'The clone folder does not exist yet. Install or build the app first.' } : { ok: true, message: 'Opened the clone folder.' };
+    }
+    return { ok: false, message: 'Unknown target.' };
   });
   ipcMain.handle('catalog:list', () => stateMutationQueue.run(() => catalog.list(false)));
   ipcMain.handle('catalog:refresh', () => stateMutationQueue.run(() => catalog.list(true)));
