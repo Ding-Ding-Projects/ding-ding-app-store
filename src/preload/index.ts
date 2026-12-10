@@ -1,4 +1,5 @@
 import { contextBridge, ipcRenderer } from 'electron';
+import type { PrivateJobEvent } from '../shared/private-apps.js';
 import type {
   AppStoreUpdateState,
   AppLaunchRequest,
@@ -449,6 +450,20 @@ const api: DingDingStoreApi = {
     build: (request: OperationRequest) => ipcRenderer.invoke('operations:build', request),
     uninstall: (request: OperationRequest) => ipcRenderer.invoke('operations:uninstall', request),
     installed: (discover = true) => ipcRenderer.invoke('operations:installed', discover),
+  },
+  privateApps: {
+    list: (refresh = false) => ipcRenderer.invoke('private-apps:list', refresh === true),
+    start: (repository: string) => ipcRenderer.invoke('private-apps:start', { repository: String(repository), decision: 'one-click' }),
+    cancel: (repository: string) => ipcRenderer.invoke('private-apps:cancel', { repository: String(repository), decision: 'cancel' }),
+    job: () => ipcRenderer.invoke('private-apps:job'),
+    open: (repository: string, target: 'repository' | 'clone') => ipcRenderer.invoke('private-apps:open', { repository: String(repository), target: target === 'clone' ? 'clone' : 'repository' }),
+    subscribe: (listener: (event: Readonly<PrivateJobEvent>) => void) => {
+      const handler = (_event: Electron.IpcRendererEvent, value: unknown) => {
+        if (value && typeof value === 'object' && typeof (value as PrivateJobEvent).repository === 'string' && typeof (value as PrivateJobEvent).phase === 'string') listener(Object.freeze({ ...(value as PrivateJobEvent) }));
+      };
+      ipcRenderer.on('private-apps:event', handler);
+      return () => ipcRenderer.removeListener('private-apps:event', handler);
+    },
   },
   sourceJobs: {
     start: (request: SourceJobRequest) => ipcRenderer.invoke('source-jobs:start', request),

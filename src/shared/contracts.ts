@@ -1,3 +1,4 @@
+import type { PrivateAppsSnapshot, PrivateJobEvent } from './private-apps.js';
 import { z } from 'zod';
 
 export type LanguageMode = 'en' | 'yue' | 'bilingual';
@@ -757,7 +758,7 @@ export interface PersonalVocabularyImportResult extends PersonalVocabularyStatus
   ok: boolean;
 }
 
-export const TAB_IDS = ['catalog', 'installed', 'updates', 'authenticator', 'docs', 'activity', 'settings'] as const;
+export const TAB_IDS = ['catalog', 'private', 'installed', 'updates', 'authenticator', 'docs', 'activity', 'settings'] as const;
 export type TabId = (typeof TAB_IDS)[number];
 export const tabIdSchema = z.enum(TAB_IDS);
 
@@ -996,6 +997,11 @@ const ELEMENT_LIST = [
   { key: 'authenticator-entry-select', en: 'Authenticator entry selection', yue: 'Authenticator 項目揀選', group: 'controls', tokens: PILL },
   { key: 'authenticator-code', en: 'Authenticator code', yue: 'Authenticator 驗證碼', group: 'content', tokens: TEXT },
   { key: 'authenticator-next-code', en: 'Authenticator next code', yue: 'Authenticator 下一個驗證碼', group: 'content', tokens: TEXT },
+  { key: 'private-apps', en: 'Private apps page', yue: '私人 app 頁面', group: 'content', tokens: BOX },
+  { key: 'private-hero', en: 'Private apps header', yue: '私人 app 頁首', group: 'content', tokens: BOX_RAISED },
+  { key: 'private-row', en: 'Private app row', yue: '私人 app 列', group: 'content', tokens: BOX_RAISED },
+  { key: 'private-job', en: 'One-click progress and console', yue: '一鍵進度同 console', group: 'feedback', tokens: BOX_RAISED },
+  { key: 'private-empty', en: 'Private apps empty state', yue: '私人 app 空白狀態', group: 'feedback', tokens: BOX },
   { key: 'schedule-card', en: 'Schedule card', yue: '排程卡片', group: 'content', tokens: BOX_RAISED },
   { key: 'dialog', en: 'Dialog', yue: '對話框', group: 'feedback', tokens: BOX_RAISED },
   { key: 'command-palette', en: 'Command palette', yue: '指令面板', group: 'feedback', tokens: BOX_RAISED },
@@ -1721,6 +1727,14 @@ export type ScheduleSaveResult =
   | { ok: false; message: string; issues: Array<{ field: string; message: string }> };
 
 export interface DingDingStoreApi {
+  privateApps: {
+    list(refresh?: boolean): Promise<PrivateAppsSnapshot>;
+    start(repository: string): Promise<{ ok: boolean; message: string }>;
+    cancel(repository: string): Promise<{ ok: boolean; message: string }>;
+    job(): Promise<PrivateJobEvent | null>;
+    open(repository: string, target: 'repository' | 'clone'): Promise<{ ok: boolean; message: string }>;
+    subscribe(listener: (event: Readonly<PrivateJobEvent>) => void): () => void;
+  };
   /** Privileged adapter accepts only a 40-hex SHA and constructs the fixed repository commit URL. */
   externalNavigation?: {
     openCommit(commit: string): Promise<OperationResult>;

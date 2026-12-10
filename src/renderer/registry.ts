@@ -122,6 +122,7 @@ export interface Entry {
 
 export const TAB_META: Record<TabId, { icon: string; en: string; yue: string }> = {
   catalog: { icon: 'apps', en: 'Discover', yue: '搵 App' },
+  private: { icon: 'lock', en: 'Private apps', yue: '私人 App' },
   installed: { icon: 'inventory_2', en: 'Installed', yue: '已安裝' },
   updates: { icon: 'system_update', en: 'Updates', yue: '更新' },
   authenticator: { icon: 'key', en: 'Authenticator', yue: '驗證器' },

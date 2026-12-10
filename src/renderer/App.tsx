@@ -36,6 +36,7 @@ import { el } from './el';
 import { downloadText, pickTextFile } from './files';
 import { Icon } from './icons';
 import { formatAbsolute, label, setPersonalVocabulary } from './i18n';
+import { PrivateAppsPage } from './pages/PrivateAppsPage';
 import { AppsPage } from './pages/AppsPage';
 import type { RunningAction } from './pages/AppsPage';
 import { ActivityPage } from './pages/ActivityPage';
@@ -61,6 +62,7 @@ import { openExportInVsCode } from './external-editor';
 
 const PAGE_SUBTITLE: Partial<Record<TabId, { en: string; yue: string }>> = {
   catalog: { en: 'Trusted apps, their releases, and their complete documentation in one place.', yue: '可信 apps、release 同完整文件，一個位睇晒。' },
+  private: { en: 'Private apps from your signed-in GitHub CLI, each one click to install, or to clone, build and install.', yue: '由已登入 GitHub CLI 嚟嘅私人 app，一鍵安裝，或者一鍵 clone、build 同安裝。' },
   updates: { en: 'Check every installed app and the store itself without surprise restarts.', yue: '檢查所有已安裝 app 同商店自己，唔會突然重開。' },
   authenticator: { en: 'Pair local TOTP entries with a credential-vault boundary and live codes.', yue: '喺憑證庫邊界配對本機 TOTP 項目，同埋睇即時驗證碼。' },
   activity: { en: 'Every install, build, and uninstall you ran, with exact results and export.', yue: '你做過嘅安裝、build 同解除安裝，連結果同匯出都齊。' },
@@ -1166,6 +1168,7 @@ export function App() {
               onRegexHandled={() => setRegexRequest(null)}
               />
           )}
+          {activeTab === 'private' && <PrivateAppsPage settings={settings} notify={notify} openRegex={regexRequest === 'private'} onRegexHandled={() => setRegexRequest(null)} />}
           {activeTab === 'authenticator' && !schoolMode.restricted && <AuthenticatorPage settings={settings} authenticator={authenticator} notify={notify} openRegex={regexRequest === 'authenticator'} onRegexHandled={() => setRegexRequest(null)} />}
           {activeTab === 'docs' && <DocsPage settings={settings} schoolModeEnabled={schoolMode.restricted} schoolModeName={schoolMode.state.displayName} notify={notify} openRegex={regexRequest === 'docs'} onRegexHandled={() => setRegexRequest(null)} articleRequest={docRequest} onArticleHandled={() => setDocRequest(null)} onOpenSupport={() => openLockSupport({ targetKind: 'tab', targetId: workspace.workspace.activeTabId })} />}
           {activeTab === 'activity' && <ActivityPage entries={visibleHistory} revisions={visibleHistoryRevisions} loading={historyLoading} settings={settings} openRegex={regexRequest === 'activity'} onRegexHandled={() => setRegexRequest(null)} notify={notify} onHistoryChanged={reloadHistoryAndSettings} schoolRestricted={schoolMode.restricted} />}
