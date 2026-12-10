@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Discover, glass</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#8FF0C8}a:hover{color:#C8FFE6}
+button{font:inherit;cursor:pointer}
+.g{backdrop-filter:blur(var(--blur)) saturate(170%);-webkit-backdrop-filter:blur(var(--blur)) saturate(170%)}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.08)}}
+@keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shine{from{background-position:-300px 0}to{background-position:600px 0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--ring)}50%{box-shadow:0 0 0 12px transparent}}
+.mv .blob{animation:drift 14s ease-in-out infinite}
+.mv .blob.b2{animation-duration:18s;animation-direction:reverse}
+.mv .rise{animation:rise .6s cubic-bezier(.2,0,0,1) both}
+.mv .lift{transition:transform .25s cubic-bezier(.2,0,0,1),box-shadow .25s}
+.mv .lift:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 24px 60px rgb(0 0 0/28%)}
+.mv .now{animation:pulse 1.6s ease-in-out infinite}
+.mv .shine{background-image:linear-gradient(100deg,transparent 0,rgb(255 255 255/.18) 40%,transparent 60%);background-size:300px 100%;background-repeat:no-repeat;animation:shine 2.4s linear infinite}
+</style>
+</helmet>
+<div class="{{motionClass}}" style="--blur:{{blur}}px;--ring:{{ring}};position:relative;width:1280px;height:820px;box-sizing:border-box;overflow:hidden;background:{{ground}};color:{{fg}};font-family:'Inter Tight','Segoe UI Variable',system-ui,sans-serif">
+  <div aria-hidden="true" class="blob" style="position:absolute;left:-120px;top:-160px;width:620px;height:620px;border-radius:50%;background:{{blobA}};filter:blur(90px);opacity:.85"></div>
+  <div aria-hidden="true" class="blob b2" style="position:absolute;right:-160px;top:120px;width:560px;height:560px;border-radius:50%;background:{{blobB}};filter:blur(100px);opacity:.75"></div>
+  <div aria-hidden="true" class="blob" style="position:absolute;left:38%;bottom:-260px;width:640px;height:520px;border-radius:50%;background:{{blobC}};filter:blur(110px);opacity:.7"></div>
+  <header class="g" style="position:absolute;left:16px;right:16px;top:14px;height:54px;display:flex;align-items:center;gap:12px;padding:0 10px 0 16px;border-radius:20px;background:{{glass}};border:1px solid {{edge}};box-shadow:inset 0 1px 0 {{hi}}">
+    <svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30"><rect width="30" height="30" rx="10" fill="{{accent}}"></rect><rect x="8" y="9" width="14" height="10" rx="3" fill="none" stroke="#fff" stroke-width="2"></rect><path d="M10 23h10M15 5v4" stroke="#fff" stroke-width="2" stroke-linecap="round"></path></svg>
+    <div style="display:flex;flex-direction:column;line-height:1.15;min-width:150px"><strong style="font-size:14px;font-weight:700">Ding Ding App Store</strong><span style="font-size:11px;color:{{muted}}">v0.4.0 · updated 10 Dec 2026 16:20 EST</span></div>
+    <button aria-label="Open command palette" style="display:flex;align-items:center;gap:10px;width:400px;height:38px;margin:0 auto;padding:0 6px 0 14px;border:1px solid {{edge}};border-radius:19px;background:{{field}};color:{{muted}};text-align:left"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span style="flex:1;font-size:13px">Search everything</span><span style="padding:3px 8px;border-radius:8px;background:{{chip}};font:600 11px 'JetBrains Mono',monospace;color:{{fg}}">.*</span><span style="padding:3px 8px;border-radius:8px;background:{{chip}};font-size:11px;font-weight:600;color:{{fg}}">Ctrl+Shift+F</span></button>
+    <div role="group" aria-label="Language" style="display:flex;padding:3px;border-radius:16px;background:{{field}};border:1px solid {{edge}}"><sc-for list="{{langs}}" as="l" hint-placeholder-count="3"><button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="height:28px;padding:0 10px;border:0;border-radius:13px;background:{{l.bg}};color:{{l.ink}};font-size:12px;font-weight:650">{{l.label}}</button></sc-for></div>
+    <button aria-label="Notifications, 3 new" style="position:relative;width:40px;height:40px;border:0;border-radius:20px;background:transparent;color:{{fg}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg><span style="position:absolute;right:6px;top:6px;min-width:16px;height:16px;border-radius:8px;background:{{accent}};color:#fff;font-size:10px;font-weight:800;line-height:16px">3</span></button>
+    <button aria-label="Take a tour" style="width:40px;height:40px;border:0;border-radius:20px;background:transparent;color:{{fg}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.5"></path></svg></button>
+    <div style="display:flex"><button aria-label="Minimize" style="width:40px;height:40px;border:0;background:transparent;color:{{fg}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path></svg></button><button aria-label="Maximize" style="width:40px;height:40px;border:0;background:transparent;color:{{fg}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg></button><button aria-label="Close window" style="width:40px;height:40px;border:0;border-radius:0 14px 14px 0;background:transparent;color:{{fg}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+  </header>
+  <nav class="g" aria-label="Tabs" style="position:absolute;left:16px;top:82px;bottom:16px;width:216px;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;padding:12px 10px;border-radius:22px;background:{{glass}};border:1px solid {{edge}};box-shadow:inset 0 1px 0 {{hi}}">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:2px 8px 8px;font-size:11px;font-weight:700;letter-spacing:.08em;color:{{muted}}"><span>TABS · ALL OPEN</span><span>8</span></div>
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="8"><a href="{{t.href}}" style="display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:14px;background:{{t.bg}};border:1px solid {{t.border}};color:{{fg}};font-size:13px;font-weight:{{t.weight}};text-decoration:none"><span style="width:6px;height:6px;border-radius:3px;background:{{t.group}}"></span><span style="flex:1">{{t.label}}</span><span style="font-size:11px;color:{{muted}}">{{t.tail}}</span></a></sc-for>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;background:{{field}};border:1px solid {{edge}}">
+      <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px"><span>Funny level</span><strong>{{funny}}</strong></div>
+      <div style="height:6px;border-radius:3px;background:{{chip}}"><div style="width:{{funnyPct}}%;height:100%;border-radius:3px;background:{{accent}}"></div></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px"><span>Dialog emoji</span><span style="width:34px;height:20px;border-radius:10px;background:{{accent}};position:relative"><span style="position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:8px;background:#fff"></span></span></div>
+    </div>
+  </nav>
+  <main style="position:absolute;left:248px;right:16px;top:82px;bottom:16px;display:flex;flex-direction:column;gap:14px">
+    <section class="g rise" style="position:relative;display:flex;flex-direction:column;gap:12px;padding:22px 26px;border-radius:26px;background:{{glass2}};border:1px solid {{edge}};box-shadow:inset 0 1px 0 {{hi}},0 20px 50px rgb(0 0 0/18%)">
+      <div style="display:flex;align-items:baseline;gap:14px"><h1 style="margin:0;font-size:32px;font-weight:800;letter-spacing:-.02em">{{heroTitle}}</h1><span style="font-size:13px;color:{{muted}}">{{heroSub}}</span><span class="shine" style="margin-left:auto;padding:5px 12px;border-radius:12px;background:{{accentSoft}};border:1px solid {{accentEdge}};font-size:12px;font-weight:700">Update coming soon · 0.4.1 building 62%</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><sc-for list="{{fresh}}" as="f" hint-placeholder-count="6"><span class="rise" style="display:flex;align-items:center;gap:9px;padding:6px 14px 6px 6px;border-radius:18px;background:{{field}};border:1px solid {{edge}};font-size:13px;font-weight:650;animation-delay:{{f.delay}}"><span style="display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:{{f.tone}};color:#fff;font-size:11px;font-weight:800">{{f.mark}}</span>{{f.name}}</span></sc-for></div>
+    </section>
+    <div style="display:flex;align-items:center;gap:10px">
+      <label class="g" style="display:flex;align-items:center;gap:10px;flex:1;height:42px;padding:0 6px 0 14px;border-radius:21px;background:{{glass}};border:1px solid {{edge}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input aria-label="Search apps with a regular expression" value="^Material (VM|File|Asus)" style="flex:1;border:0;outline:0;background:transparent;color:{{fg}};font:500 13px 'JetBrains Mono',monospace"><span style="font-size:12px;color:{{muted}}">3 matches</span><button style="height:32px;padding:0 12px;border:1px solid {{accentEdge}};border-radius:16px;background:{{accentSoft}};color:{{fg}};font-size:12px;font-weight:700">.* Regex builder</button></label>
+      <div role="group" aria-label="Categories" style="display:flex;gap:6px"><sc-for list="{{chips}}" as="c" hint-placeholder-count="5"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="height:36px;padding:0 14px;border-radius:18px;border:1px solid {{c.border}};background:{{c.fill}};color:{{c.ink}};font-size:12px;font-weight:650">{{c.label}}</button></sc-for></div>
+    </div>
+    <section style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+      <sc-for list="{{cards}}" as="a" hint-placeholder-count="6">
+        <article class="g lift rise" style="display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:24px;background:{{glass}};border:1px solid {{edge}};box-shadow:inset 0 1px 0 {{hi}};animation-delay:{{a.delay}}">
+          <div style="display:flex;align-items:center;gap:12px"><span style="display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:{{a.tone}};color:#fff;font-weight:800;box-shadow:0 8px 20px {{a.glow}}">{{a.mark}}</span><div style="flex:1;min-width:0"><h3 style="margin:0;font-size:15px;font-weight:700">{{a.name}}</h3><span style="font-size:12px;color:{{muted}}">{{a.cat}}</span></div><span style="padding:3px 10px;border-radius:10px;background:{{a.pillBg}};color:{{a.pillInk}};font-size:11px;font-weight:700">{{a.pill}}</span></div>
+          <p style="margin:0;font-size:13px;line-height:1.45;color:{{muted}}">{{a.desc}}</p>
+          <div style="display:flex;gap:8px;margin-top:auto"><button style="height:36px;padding:0 16px;border:0;border-radius:18px;background:{{a.btnBg}};color:{{a.btnInk}};font-size:13px;font-weight:700">{{a.btn}}</button><button style="height:36px;padding:0 12px;border:1px solid {{edge}};border-radius:18px;background:transparent;color:{{fg}};font-size:13px;font-weight:600">Docs</button></div>
+        </article>
+      </sc-for>
+    </section>
+  </main>
+  <aside class="g" role="status" style="position:absolute;right:28px;bottom:28px;width:300px;display:flex;gap:12px;padding:14px 16px;border-radius:18px;background:{{glass2}};border:1px solid {{edge}};box-shadow:0 18px 40px rgb(0 0 0/30%)"><span style="display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:{{accent}};color:#04140D;font-weight:800">✓</span><div style="display:flex;flex-direction:column;gap:2px"><strong style="font-size:13px">Catalog refreshed</strong><span style="font-size:12px;color:{{muted}}">6 new apps · 49 total · just now</span></div></aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2BD9A0","options":["#2BD9A0","#6C8CFF","#FF7A59","#C77DFF"]},"motion":{"editor":"boolean","default":true},"dark":{"editor":"boolean","default":true},"blur":{"editor":"range","min":0,"max":48,"step":2,"default":28,"unit":"px"},"language":{"editor":"enum","options":["English","Cantonese","Bilingual"],"default":"English"},"funny":{"editor":"int","min":0,"max":5,"default":3},"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#2BD9A0';
+    const dark = this.props.dark ?? true;
+    const motion = this.props.motion ?? true;
+    const blur = this.props.blur ?? 28;
+    const lang = this.state.lang ?? (this.props.language ?? 'English');
+    const t = dark
+      ? { ground:'#070B14', fg:'#F2F6FF', muted:'#AEB8CC', glass:'rgb(255 255 255 / 7%)', glass2:'rgb(255 255 255 / 11%)', field:'rgb(255 255 255 / 6%)', chip:'rgb(255 255 255 / 12%)', edge:'rgb(255 255 255 / 16%)', hi:'rgb(255 255 255 / 22%)', blobA:'#1B6BFF', blobB:'#9B3DFF', blobC:'#00C98D' }
+      : { ground:'#EEF2FA', fg:'#0E1524', muted:'#4A5568', glass:'rgb(255 255 255 / 55%)', glass2:'rgb(255 255 255 / 72%)', field:'rgb(255 255 255 / 60%)', chip:'rgb(14 21 36 / 8%)', edge:'rgb(255 255 255 / 85%)', hi:'rgb(255 255 255 / 95%)', blobA:'#8EC5FF', blobB:'#E0B3FF', blobC:'#8FF0C8' };
+    const mix = (p) => 'color-mix(in srgb, ' + accent + ' ' + p + '%, transparent)';
+    const L = (en, yue) => lang === 'Cantonese' ? yue : lang === 'Bilingual' ? en + ' · ' + yue : en;
+    const langs = [['English','EN'],['Cantonese','粵'],['Bilingual','EN/粵']].map((x) => ({ label:x[1], on:String(lang === x[0]), bg: lang === x[0] ? accent : 'transparent', ink: lang === x[0] ? '#04140D' : t.fg, pick: () => this.setState({ lang: x[0] }) }));
+    const tabDefs = [['Discover','搵 App','Main.dc.html','49','#2BD9A0'],['Private apps','私人 App','Private.dc.html','5','#C77DFF'],['Installed','已安裝','#','12','#6C8CFF'],['Updates','更新','#','2','#6C8CFF'],['Authenticator','驗證器','#','','#FFB547'],['Documentation','文件','#','','#FFB547'],['Activity','記錄','#','','#AEB8CC'],['Settings','設定','#','','#AEB8CC']];
+    const tabs = tabDefs.map((d) => { const on = d[2] === 'Main.dc.html'; return { label: L(d[0], d[1]), href: d[2], tail: on ? '×' : d[3], group: d[4], bg: on ? mix(22) : 'transparent', border: on ? mix(45) : 'transparent', weight: on ? 700 : 500 }; });
+    const funny = this.props.funny ?? 3;
+    const base = { ...t, accent, blur, ring: mix(45), motionClass: motion ? 'mv' : 'still', langs, tabs, funny, funnyPct: funny * 20 };
+    const picked = this.state.cat ?? 'All';
+    const tones = ['#1B6BFF','#9B3DFF','#00B37E','#FF6A3D','#E0A100','#00A3C4'];
+    const apps = [['Material VM Labs','Developer tools','Lab virtual machines with snapshots, consoles and guided networking.','new'],['Material File Encryptor','Security','Encrypted drive that mounts like a normal disk.','new'],['Download Manager','Utilities','Resumable queues, link capture and schedules.','new'],['Home Assistant Material','Home','Material frontend plus a one-click deployer.','new'],['Material Asus Router','Home','Clients, Wi-Fi and firmware over SSH.','ok'],['Map Editor','Games','Minecraft world editor for the desktop.','ok'],['Material qBittorrent','Utilities','Torrents with a Material web UI.','ok']];
+    const cards = apps.filter((a) => picked === 'All' || a[1] === picked).slice(0,6).map((a, i) => { const n = a[3] === 'new'; const tone = tones[i % 6]; return { name:a[0], cat:a[1], desc:a[2], mark:a[0].split(' ').map((w) => w[0]).join('').slice(0,2), tone, glow: tone + '66', delay:(motion ? i * 60 : 0) + 'ms',
+      pill: n ? L('Waiting for proof','等緊證據') : L('Verified','已驗證'), pillBg: n ? 'rgb(255 181 71 / 22%)' : mix(22), pillInk: t.fg,
+      btn: n ? L('Details','詳情') : L('Install','安裝'), btnBg: n ? t.chip : accent, btnInk: n ? t.fg : '#04140D' }; });
+    const chips = ['All','Developer tools','Security','Utilities','Home'].map((c) => ({ label:c, on:String(c === picked), fill: c === picked ? accent : t.field, ink: c === picked ? '#04140D' : t.fg, border: c === picked ? accent : t.edge, pick: () => this.setState({ cat:c }) }));
+    const fresh = apps.slice(0,6).map((a, i) => ({ name:a[0], mark:a[0].split(' ').map((w) => w[0]).join('').slice(0,2), tone:tones[i % 6], delay:(motion ? 200 + i * 70 : 0) + 'ms' }));
+    return { ...base, accentSoft: mix(20), accentEdge: mix(50), cards, chips, fresh, heroTitle: L('New in the store','新上架'), heroSub: L('6 public apps added this month','今個月加咗 6 個公開 app') };
+  }
+}
+</script>
+</body>
+</html>

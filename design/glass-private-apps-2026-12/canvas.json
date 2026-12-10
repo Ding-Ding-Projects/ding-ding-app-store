@@ -1,0 +1,195 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-10T21:20:00Z"
+ },
+ "title": "Ding Ding App Store glass redesign and private apps",
+ "launch": {
+  "view": "canvas",
+  "page": "browse"
+ },
+ "pages": [
+  {
+   "id": "browse",
+   "name": "Discover + search"
+  },
+  {
+   "id": "private",
+   "name": "Private apps"
+  },
+  {
+   "id": "install",
+   "name": "One-click install"
+  },
+  {
+   "id": "safety",
+   "name": "Safety + guidance"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 820,
+   "title": "Discover, pure glass Material",
+   "page": "browse",
+   "is_interactive": true
+  },
+  "Private.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 820,
+   "title": "Private apps, glass, one-click",
+   "page": "private",
+   "is_interactive": true
+  },
+  "Detail.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 820,
+   "title": "One-click Build and install, live console",
+   "page": "install",
+   "is_interactive": true
+  },
+  "PrivateStates.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 820,
+   "title": "Private apps: missing gh, signed out, loading, empty, error",
+   "page": "private",
+   "is_interactive": true
+  },
+  "Palette.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 820,
+   "title": "Ctrl+Shift+F palette + regex builder",
+   "page": "browse",
+   "is_interactive": true
+  },
+  "Confirm.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 820,
+   "title": "Two-key super confirmation + notification centre",
+   "page": "safety",
+   "is_interactive": true
+  },
+  "Tour.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 820,
+   "title": "Take a tour on the private tab",
+   "page": "safety",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Private.dc.html",
+  "Detail.dc.html",
+  "PrivateStates.dc.html",
+  "Palette.dc.html",
+  "Confirm.dc.html",
+  "Tour.dc.html"
+ ],
+ "notes": {
+  "t-browse": {
+   "x": 0,
+   "y": -300,
+   "text": "Discover + search: pure glass Material",
+   "kind": "title1",
+   "maxW": 2640,
+   "page": "browse"
+  },
+  "n-main": {
+   "x": 0,
+   "y": 880,
+   "w": 520,
+   "page": "browse",
+   "fill": "teal",
+   "text": "Discover board. Shows: frosted-glass shell over drifting colour light; title bar with front provenance (version + updated-at), Ctrl+Shift+F palette pill with .* regex chip, EN/粵/EN-粵 language switch, notification centre badge, Take a tour; left browse-style tab rail with every tab open and coloured groups; funny-level slider + dialog emoji switch; 'New in the store' shelf with Update coming soon shimmer; regex builder beside search; glass cards with one-click Install; corner notification.\n\nTry: Tweaks → accent, motion (stills drift, rise, lift, shimmer), dark/light glass, blur, language, funny. Click a category chip or EN/粵.\n\nReal behaviour: new public apps show 'Waiting for proof' until lifecycle proof passes.\n\nUnbuilt/unverified: no packaged screenshot; glass in the app is not built yet."
+  },
+  "t-private": {
+   "x": 0,
+   "y": -300,
+   "text": "Private apps via GitHub CLI",
+   "kind": "title1",
+   "maxW": 2640,
+   "page": "private"
+  },
+  "n-private": {
+   "x": 0,
+   "y": 880,
+   "w": 420,
+   "page": "private",
+   "fill": "teal",
+   "text": "Private list. Shows: private Ding-Ding-Projects repositories the signed-in GitHub CLI can reach (Order Tracker, Game Launcher …) as glass rows; each row has ONE button — Install (release Setup.exe/.msi), Update, Open, or Build and install (no release: auto-clone the repository, run its release workflow on GitHub Actions, then install). Bulk bar: install selected in one click, clone, export. Open context menu with working shortcuts.\n\nTry: Tweaks → count, accent, motion (stills rise/lift/pulse/shine), dark, blur, language.\n\nReal behaviour: names/versions are sample data; the app reads them live from gh. Nothing private is in the public catalog.\n\nUnbuilt/unverified: no packaged screenshot; Open needs a recorded launch target."
+  },
+  "t-detail": {
+   "x": 0,
+   "y": -300,
+   "text": "One-click install / build and install",
+   "kind": "title1",
+   "maxW": 2640,
+   "page": "install"
+  },
+  "n-detail": {
+   "x": 1360,
+   "y": 0,
+   "w": 380,
+   "page": "install",
+   "fill": "teal",
+   "text": "Install board. Shows: the one button and the five stages it runs — auto-clone the repository (shallow, commit recorded), GitHub Actions release workflow for that commit, download, SHA-256 vs GitHub digest, hidden Setup.exe install — per-stage progress bars, overall bar with start time, live emulator-style console, quick actions.\n\nTry: Tweaks → stage (idle … done / failed), accent, motion (stills pulse, shine, drift), dark, blur, language.\n\nReal behaviour: a release that already has Setup.exe or .msi is a one-click Install (still auto-clones the repository at that tag). Nothing installs if the digest is missing or different.\n\nUnbuilt/unverified: no packaged screenshot; timings are sample."
+  },
+  "n-states": {
+   "x": 1360,
+   "y": 880,
+   "w": 420,
+   "page": "private",
+   "fill": "teal",
+   "text": "Every non-happy stage of the private tab, same glass shell. Try: Tweaks → stage (missing gh, signed out, loading shimmer, empty, GitHub error), accent, motion (stills pulse/shine/drift), dark, blur, language.\n\nReal behaviour: the app runs fixed gh commands only (gh --version, gh auth status, gh api …). It never reads or stores the token; error stage retries on a bounded schedule.\n\nUnbuilt/unverified: no packaged screenshot."
+  },
+  "n-palette": {
+   "x": 1360,
+   "y": 880,
+   "w": 480,
+   "page": "browse",
+   "fill": "teal",
+   "text": "Palette board. Shows: Ctrl+Shift+F glass command palette over the dimmed app; regex on by default with the builder's token chips (^ $ groups .* \\d+ classes ?), match count; results grouped into pages, private apps and settings; a live setting toggle in the result row; shortcut hints; teleport-to-element footer.\n\nTry: Tweaks → accent, motion (stills rise + drift), dark, blur, language.\n\nReal behaviour: palette reaches every page, command, setting and appearance control; private rows appear only when gh is signed in.\n\nUnbuilt/unverified: private rows in the palette are not built yet; no screenshot."
+  },
+  "t-safety": {
+   "x": 0,
+   "y": -300,
+   "text": "Safety + guidance",
+   "kind": "title1",
+   "maxW": 2640,
+   "page": "safety"
+  },
+  "n-confirm": {
+   "x": 0,
+   "y": 880,
+   "w": 480,
+   "page": "safety",
+   "fill": "teal",
+   "text": "Confirm board. Shows: bulk uninstall of private apps behind the two-key super confirmation — two clickable keys (no typing), then a hold bar, emergency exit; notification centre panel with non-blocking entries.\n\nTry: click each key; Tweaks → accent, motion (stills pulse/rise/key turn), dark, blur, language.\n\nReal behaviour: uninstall uses the exact recorded Windows uninstall entry; clone folders are kept.\n\nUnbuilt/unverified: private uninstall is not built yet; no screenshot."
+  },
+  "n-tour": {
+   "x": 1360,
+   "y": 880,
+   "w": 480,
+   "page": "safety",
+   "fill": "teal",
+   "text": "Tour board. Shows: Take a tour coach card anchored to a real row with a highlight ring, Step N of 5, Back, Skip this step, Next, close, progress dots; rest of the tab dimmed.\n\nTry: Back/Next in Play; Tweaks → accent, motion (stills ring pulse + rise), dark, blur, language.\n\nReal behaviour: offered after onboarding, reachable from Help, Settings and the palette; keyboard and screen-reader driven.\n\nUnbuilt/unverified: private-tab tour steps are not built yet; no screenshot."
+  }
+ },
+ "designSystems": []
+}
